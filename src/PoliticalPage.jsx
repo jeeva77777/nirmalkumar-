@@ -24,6 +24,7 @@ import {
   Filter,
   GraduationCap,
   Inbox,
+  Instagram,
   KeyRound,
   Landmark,
   Lock,
@@ -33,6 +34,7 @@ import {
   MessageSquare,
   Paperclip,
   Phone,
+  Play,
   RefreshCw,
   Scale,
   Search,
@@ -41,7 +43,8 @@ import {
   UploadCloud,
   User,
   Video,
-  X
+  X,
+  Youtube
 } from "lucide-react";
 import "./political.css";
 
@@ -60,6 +63,32 @@ const PETITION_DEPARTMENTS = [
 const media = "https://ctrnirmalkumar.com/wp-content/uploads/2026/";
 const stories = [
   {
+    id: "megamalai-field-inspection",
+    date: "20 NOV 2026",
+    dateTamil: "20 நவம்பர் 2026",
+    category: "FIELD INSPECTION · THENI",
+    categoryTamil: "நேரடி கள ஆய்வு · தேனி",
+    title: "Theni: Field Inspection & Redressal of Long-Pending Grievances in Varusanadu & Megamalai Hill Villages by Minister CTR Nirmal Kumar",
+    tamil: "தேனி: வருசநாடு & மேகமலை மலைக்கிராமங்களில் நேரில் கள ஆய்வு — அமைச்சர் CTR. நிர்மல் குமார்",
+    summary: "In accordance with the directives of the Hon’ble Chief Minister, Minister CTR Nirmal Kumar conducted an intensive on-ground field inspection in the remote hill villages surrounding Varusanadu and Megamalai in Theni district. The Minister directly listened to the long-pending public grievances regarding road connectivity, drinking water, healthcare, and livelihood facilities, and instructed officials to take immediate time-bound action.",
+    summaryTamil: "தேனி மாவட்டம், வருசநாடு மற்றும் மேகமலை சுற்றுவட்டார மலைக்கிராமங்களில் நீண்டகாலமாக நிலவி வரும் பிரச்சினைகளுக்குத் தீர்வு காணும் வகையில், மாண்புமிகு முதலமைச்சர் அவர்களின் அறிவுறுத்தலின்படி, மாண்புமிகு அமைச்சர் திரு. சி.டி.ஆர். நிர்மல்குமார் அவர்கள் நேரில் கள ஆய்வு மேற்கொண்டு பொதுமக்களின் கோரிக்கைகளைக் கேட்டறிந்தார்.",
+    image: "/varusanadu-megamalai-1.jpg",
+    photos: [
+      "/varusanadu-megamalai-1.jpg",
+      "/varusanadu-megamalai-2.jpg",
+      "/varusanadu-megamalai-3.jpg",
+      "/varusanadu-megamalai-4.jpg",
+      "/varusanadu-megamalai-5.jpg",
+      "/varusanadu-megamalai-6.jpg"
+    ],
+    videoUrl: "/varusanadu-megamalai-inspection.mp4",
+    instagramUrl: "https://www.instagram.com/reel/Dfzdz83zdcN/?lqvp=Mml5cG0wNWg2dXJ6",
+    alt: "CTR Nirmal Kumar conducting field inspection in Varusanadu and Megamalai hill villages",
+    altTamil: "தேனி வருசநாடு மற்றும் மேகமலை மலைக்கிராமங்களில் கள ஆய்வு மேற்கொள்ளும் அமைச்சர் CTR. நிர்மல் குமார்",
+    caption: "VARUSANADU & MEGAMALAI · THENI",
+    captionTamil: "வருசநாடு & மேகமலை கள ஆய்வு · தேனி"
+  },
+  {
     date: "03 JUL 2026",
     dateTamil: "03 ஜூலை 2026",
     category: "COMMUNITY & JUSTICE · MADURAI",
@@ -69,6 +98,7 @@ const stories = [
     summary: "Minister CTR Nirmal Kumar resolved a 21-year-old dispute by recovering and opening the temple pathway after clearing long-pending encroachments. Village residents accorded an emotional reception and honored the Minister for delivering on his commitment.",
     summaryTamil: "21 வருட பிரச்னைக்கு தீர்வு கண்ட அமைச்சர் சிடிஆர் நிர்மல் குமார் — பிரச்னைக்குரிய பாதையை மீட்டு கொடுத்த மாண்புமிகு அமைச்சருக்கு கிராம மக்கள் உணர்ச்சி பொங்க உற்சாக வரவேற்பு அளித்து மரியாதை செலுத்தினர்.",
     image: "/madurai-temple-pathway-clean.jpg",
+    videoUrl: "/madurai-temple-pathway.mp4",
     alt: "CTR Nirmal Kumar with villagers celebrating the 21-year temple pathway resolution in Madurai",
     altTamil: "மதுரையில் 21 ஆண்டு கோயில் பாதை பிரச்னைக்கு தீர்வு கண்டு மக்களுடன் இருக்கும் அமைச்சர் CTR. நிர்மல் குமார்",
     caption: "TEMPLE PATHWAY RESTORATION · MADURAI",
@@ -99,6 +129,7 @@ const stories = [
     summary: "Minister CTR Nirmal Kumar inaugurated the newly constructed modern transit bus terminus at Chekkanurani in Madurai district, built at a cost of ₹8.50 crore under the Integrated Assigned Revenue Scheme (SCPAR).",
     summaryTamil: "மதுரை மாவட்டம் திருமங்கலம் ஊராட்சி ஒன்றியம், ஆ.கொக்குளம் ஊராட்சி செக்கானூரணியில் ஒப்படைக்கப்பட்ட வருவாய் திட்டத்தின் (SCPAR) கீழ் ₹8.50 கோடி மதிப்பீட்டில் புதிதாகக் கட்டப்பட்டுள்ள நவீன பேருந்து நிலையத்தை மாண்புமிகு அமைச்சர் CTR. நிர்மல் குமார் திறந்து வைத்தார்.",
     image: "/chekkanurani-bus-terminus.jpg",
+    videoUrl: "/chekkanurani-bus-terminus.mp4",
     alt: "CTR Nirmal Kumar inaugurating Chekkanurani bus terminus dedication stone plaque in Madurai",
     altTamil: "மதுரை செக்கானூரணி புதிய பேருந்து நிலைய கல்வெட்டை திறந்து வைக்கும் CTR. நிர்மல் குமார்",
     caption: "BUS TERMINUS · CHEKKANURANI",
@@ -184,8 +215,64 @@ const stories = [
   { date: "03 OCT 2026", dateTamil: "03 அக்டோபர் 2026", category: "LAWYERS CONFERENCE · ERODE", categoryTamil: "வழக்கறிஞர்கள் மாநாடு · ஈரோடு", title: "CTR Nirmal Kumar attends lawyers’ conference and general council meeting in Erode", tamil: "ஈரோட்டில் வழக்கறிஞர்கள் எழுச்சி மாநாடு மற்றும் பொதுக்குழுக் கூட்டத்தில் CTR. நிர்மல் குமார் பங்கேற்பு", summary: "On 3 October 2026, CTR Nirmal Kumar attended the Lawyers’ Uprising Conference and General Council Meeting organised by the Federation of Bar Associations of Tamil Nadu and Puducherry in Erode.", summaryTamil: "03.10.2026 அன்று ஈரோடு மாவட்டத்தில் தமிழ்நாடு மற்றும் புதுச்சேரி வழக்கறிஞர்கள் சங்கங்களின் கூட்டமைப்பு சார்பில் நடைபெற்ற வழக்கறிஞர்கள் எழுச்சி மாநாடு மற்றும் பொதுக்குழுக் கூட்டத்தில் CTR. நிர்மல் குமார் கலந்து கொண்டார்.", image: "/erode-lawyers-conference.png", alt: "CTR Nirmal Kumar at the lawyers’ conference in Erode", altTamil: "ஈரோட்டில் நடைபெற்ற வழக்கறிஞர்கள் எழுச்சி மாநாட்டில் CTR. நிர்மல் குமார்", caption: "LAWYERS’ CONFERENCE · ERODE", captionTamil: "வழக்கறிஞர்கள் மாநாடு · ஈரோடு" }
 ];
 
+const officialVideos = [
+  {
+    id: "vid-megamalai",
+    title: "Theni: Field Inspection & Resolving Long-Pending Issues in Varusanadu & Megamalai Hill Villages",
+    tamil: "தேனி: வருசநாடு & மேகமலை மலைக்கிராமங்களில் நேரில் கள ஆய்வு — அமைச்சர் CTR. நிர்மல் குமார்",
+    category: "FIELD INSPECTION · THENI",
+    categoryTamil: "நேரடி கள ஆய்வு · தேனி",
+    date: "20 NOV 2026",
+    dateTamil: "20 நவம்பர் 2026",
+    duration: "01:28",
+    orientation: "landscape",
+    thumbnail: "/varusanadu-megamalai-1.jpg",
+    videoUrl: "/varusanadu-megamalai-inspection.mp4",
+    youtubeUrl: "https://www.instagram.com/reel/Dfzdz83zdcN/?lqvp=Mml5cG0wNWg2dXJ6",
+    instagramUrl: "https://www.instagram.com/reel/Dfzdz83zdcN/?lqvp=Mml5cG0wNWg2dXJ6",
+    description: "On the instructions of the Hon’ble Chief Minister, Minister CTR Nirmal Kumar conducted an on-ground field inspection in the remote hill villages of Varusanadu and Megamalai in Theni district, directly hearing long-standing grievances of the public and initiating rapid redressal measures.",
+    descriptionTamil: "தேனி மாவட்டம், வருசநாடு மற்றும் மேகமலை சுற்றுவட்டார மலைக்கிராமங்களில் நீண்டகாலமாக நிலவி வரும் பிரச்சினைகளுக்குத் தீர்வு காணும் வகையில், மாண்புமிகு முதலமைச்சர் அவர்களின் அறிவுறுத்தலின்படி, மாண்புமிகு அமைச்சர் திரு. சி.டி.ஆர். நிர்மல்குமார் அவர்கள் நேரில் கள ஆய்வு மேற்கொண்டு பொதுமக்களின் கோரிக்கைகளைக் கேட்டறிந்தார்."
+  },
+  {
+    id: "vid-1",
+    title: "Press Conference: Resolving 21-Year Madurai Temple Pathway Dispute & Constituency Action Plan",
+    tamil: "செய்தியாளர் சந்திப்பு: மதுரை 21 ஆண்டு கோயில் பாதை தீர்வு & வளர்ச்சித் திட்டங்கள்",
+    category: "PRESS CONFERENCE · MADURAI",
+    categoryTamil: "பத்திரிகையாளர் சந்திப்பு · மதுரை",
+    date: "03 JUL 2026",
+    dateTamil: "03 ஜூலை 2026",
+    duration: "00:59",
+    orientation: "portrait",
+    thumbnail: "/madurai-temple-pathway-clean.jpg",
+    videoUrl: "/madurai-temple-pathway.mp4",
+    description: "Official press conference by CTR Nirmal Kumar explaining the resolution of the 21-year pending temple pathway encroachment in Madurai, hearing village grievances, and outlining ongoing constituency development work.",
+    descriptionTamil: "மதுரையில் 21 ஆண்டு கால கோயில் பாதை ஆக்கிரமிப்பை அகற்றி பொதுமக்களுக்கு மீட்டு வழங்கிய தருணம் மற்றும் திருப்பரங்குன்றம் தொகுதி வளர்ச்சிப் பணிகள் குறித்து அமைச்சர் CTR. நிர்மல் குமார் அவர்களின் விளக்கம்."
+  },
+  {
+    id: "vid-2",
+    title: "Inauguration Ceremony: Chekkanurani Modern Transit Bus Terminus (₹8.50 Crore)",
+    tamil: "செக்கானூரணி ₹8.50 கோடி நவீன பேருந்து நிலைய தொடக்க விழா உரை",
+    category: "INFRASTRUCTURE & TRANSIT",
+    categoryTamil: "உள்கட்டமைப்பு & போக்குவரத்து",
+    date: "24 OCT 2026",
+    dateTamil: "24 அக்டோபர் 2026",
+    duration: "00:31",
+    orientation: "portrait",
+    thumbnail: "/chekkanurani-bus-terminus.jpg",
+    videoUrl: "/chekkanurani-bus-terminus.mp4",
+    description: "Inauguration speech dedicating the ₹8.50 crore modern transit bus terminus at Chekkanurani to public service, inspecting commuter passenger facilities and safety infrastructure.",
+    descriptionTamil: "செக்கானூரணியில் ₹8.50 கோடி மதிப்பீட்டில் கட்டப்பட்ட அதிநவீன புதிய பேருந்து நிலையத்தை மக்கள் பயன்பாட்டிற்கு அர்ப்பணித்து ஆற்றிய சிறப்புரை மற்றும் வசதிகள் ஆய்வு."
+  }
+];
+
 const getPhotoUrl = (img) => (img.startsWith("/") || img.startsWith("http") ? img : `${media}07/${img}`);
 const gallery = [
+  "/varusanadu-megamalai-1.jpg",
+  "/varusanadu-megamalai-2.jpg",
+  "/varusanadu-megamalai-3.jpg",
+  "/varusanadu-megamalai-4.jpg",
+  "/varusanadu-megamalai-5.jpg",
+  "/varusanadu-megamalai-6.jpg",
   "/madurai-temple-pathway-clean.jpg",
   "/madurai-village-affection-baby.jpg",
   "/commercial-taxes-training-institute.png",
@@ -233,6 +320,8 @@ export default function PoliticalPage() {
   const [copied, setCopied] = useState(false);
   const [activePhoto, setActivePhoto] = useState(null);
   const [activeNews, setActiveNews] = useState(null);
+  const [selectedNewsPhoto, setSelectedNewsPhoto] = useState(null);
+  const [activeVideo, setActiveVideo] = useState(null);
   const [attachedFile, setAttachedFile] = useState(null);
 
   // MLA Constituency Office Admin State
@@ -272,13 +361,15 @@ export default function PoliticalPage() {
   const credentials = tamil ? "CTR. நிர்மல் குமார், B.E., LL.B., M.A." : "CTR. Nirmal Kumar, B.E., LL.B., M.A.";
 
   const copy = tamil ? {
-    nav: ["முகப்பு", "அறிமுகம்", "ஆற்றல் மற்றும் சட்டம்", "செய்திகள்", "புகைப்படங்கள்", "எனது மனுக்கள்", "தொடர்பு"],
+    nav: ["முகப்பு", "அறிமுகம்", "ஆற்றல் மற்றும் சட்டம்", "செய்திகள்", "காணொளிகள்", "புகைப்படங்கள்", "எனது மனுக்கள்", "தொடர்பு"],
     brandSubtitle: "பொதுச் சேவை · தமிழ்நாடு", homeLabel: "CTR நிர்மல் குமார் முகப்பு", navigationLabel: "முதன்மை வழிசெலுத்தல்", languageLabel: "மொழியைத் தேர்ந்தெடுக்கவும்", login: "உள்நுழைவு", getInTouch: "தொடர்புகொள்ள",
     government: "தமிழ்நாடு அரசு", heroTop: "மக்களுக்காக.", heroBottom: "தமிழ்நாட்டிற்காக.", ministerRole: "மாண்புமிகு எரிசக்தி வளங்கள் மற்றும் சட்டத்துறை அமைச்சர்", constituencyRole: "திருப்பரங்குன்றம் சட்டமன்ற உறுப்பினர்", heroIntro: "மக்கள் நலன், பொறுப்பான நிர்வாகம் மற்றும் தமிழ்நாட்டின் முன்னேற்றத்திற்கான அர்ப்பணிப்பு.", submit: "மனு அளிக்க", track: "மனுவின் நிலை", meet: "நிர்மல் குமாரை அறிய", values: "சேவை · நேர்மை · முன்னேற்றம்", scroll: "மேலும் காண கீழே செல்லவும்", scrollAbout: "அறிமுகப் பகுதிக்குச் செல்லவும்",
     roleGovernment: "தமிழ்நாடு அரசு", minister: "எரிசக்தி வளங்கள் மற்றும் சட்டத்துறை அமைச்சர்", legislature: "சட்டமன்றம்", constituency: "திருப்பரங்குன்றம் உறுப்பினர்", party: "தமிழக வெற்றிக் கழகம்", jointSecretary: "இணைப் பொதுச் செயலாளர்",
     aboutIndex: "01 / அறிமுகம்", imageAlt: "சமூகத்தினரைச் சந்திக்கும் சி.டி.ஆர். நிர்மல் குமார்", peopleFirst: "மக்கள்\nமுதலில்", imageNote: "கேட்டு, சேவை செய்து, ஒன்றாக முன்னேறுவதற்கான அர்ப்பணிப்பு.", aboutEyebrow: "பொதுச் சேவையில் ஒரு பயணம்", aboutTop: "மக்களை மையமாகக் கொண்ட", aboutBottom: "தலைமை.", aboutLead: "பொறியியல், சட்டம் மற்றும் குற்றவியல் கல்வி பெற்ற சி.டி.ஆர். நிர்மல் குமார், எரிசக்தி வளங்கள் மற்றும் சட்டத்துறையில் கவனம் செலுத்தி தமிழ்நாட்டின் வளர்ச்சிக்காகப் பொதுச் சேவையில் ஈடுபட்டு வருகிறார்.", aboutBody: "அத்தியாவசிய உள்கட்டமைப்பை வலுப்படுத்துதல், நிலையான எரிசக்தி முயற்சிகளுக்கு ஆதரவு அளித்தல், திறமையான சட்டம் மற்றும் நீதித்துறைக்கு பங்களித்தல் ஆகியவற்றில் அவர் கவனம் செலுத்துகிறார். மக்களை மையமாகக் கொண்ட அணுகுமுறையுடன், பொதுமக்களின் தேவைகளையும் தமிழ்நாட்டின் நலன் மற்றும் முன்னேற்றத்தையும் முன்னிறுத்திச் செயல்படுகிறார்.", education: "கல்வி", computerScience: "கணினி அறிவியல்", lawDegree: "சட்டம்", criminology: "குற்றவியல் மற்றும் காவல் நிர்வாகம்",
     workEyebrow: "முன்னேற்றத்திற்கான பணி", workTop: "முன்னேற்றத்திற்கு ஆற்றல்.", workBottom: "நீதியை வலுப்படுத்துதல்.", workIntro: "நம்பகமான பொதுக் கட்டமைப்புகள் மற்றும் அனைவருக்கும் சேவை செய்யும் நிறுவனங்கள் வழியாக வலுவான, நிலையான, நீதியான தமிழ்நாட்டை உருவாக்குதல்.", energy: "எரிசக்தி வளங்கள்", energyText: "புதுப்பிக்கத்தக்க எரிசக்தி, நம்பகமான மின்சாரக் கட்டமைப்பு மற்றும் தமிழ்நாட்டிற்கான நிலையான ஆற்றல் வளர்ச்சிக்கு ஆதரவு.", energyCaption: "தூய்மையான, உறுதியான எதிர்காலம்", law: "சட்டம் மற்றும் நீதி", lawText: "சட்ட நிர்வாகம், நீதித்துறை உள்கட்டமைப்பு மற்றும் திறமையான நீதி அமைப்பை அணுகும் வாய்ப்பை வலுப்படுத்துதல்.", lawCaption: "நியாயம் · அணுகல் · பொறுப்புணர்வு", quote: "ஒவ்வொருவரும் உணரக்கூடிய தாக்கத்தை ஏற்படுத்தும்போதுதான் வளர்ச்சி அர்த்தமுள்ளதாகிறது.", quoteCaption: "மக்களை மையமாகக் கொண்ட நிர்வாக அணுகுமுறை",
-    newsEyebrow: "தொகுதியிலிருந்து", newsTitle: "செய்திகள் மற்றும்", newsBottom: "புதுப்பிப்புகள்.", publicUpdate: "பொதுச் செய்தி", galleryEyebrow: "சமூகத்துடன்", galleryTitle: "சேவையின்", galleryBottom: "தருணங்கள்.",
+    newsEyebrow: "தொகுதியிலிருந்து", newsTitle: "செய்திகள் மற்றும்", newsBottom: "புதுப்பிப்புகள்.", publicUpdate: "பொதுச் செய்தி",
+    videosEyebrow: "அதிகாரப்பூர்வ காட்சிப் பதிவுகள்", videosTitle: "காணொளி", videosBottom: "பதிவுகள்.", videosBadge: "நேரடி வீடியோ ஆவணம்", watchVideo: "காணொளியைக் காண்க", watchOnYoutube: "YouTube-ல் காண", directHd: "நேரடி HD", closeVideo: "வீடியோவை மூடவும்",
+    galleryEyebrow: "சமூகத்துடன்", galleryTitle: "சேவையின்", galleryBottom: "தருணங்கள்.",
     connectEyebrow: "தொடர்பில் இருங்கள்", connectTop: "பொதுச் சேவை", connectBottom: "ஒரு உரையாடலில் தொடங்குகிறது.", connectText: "தமிழ்நாட்டை வடிவமைக்கும் பணிகள், நிகழ்வுகள் மற்றும் முயற்சிகள் குறித்த புதுப்பிப்புகளைப் பெறுங்கள்.", socialNames: ["பேஸ்புக்", "எக்ஸ் / ட்விட்டர்", "இன்ஸ்டாகிராம்"], footerRole: "எரிசக்தி வளங்கள் மற்றும் சட்டத்துறை அமைச்சர் · தமிழ்நாடு அரசு", backToTop: "மேலே செல்லவும்",
     closePortal: "குடிமக்கள் சேவைப் பலகையை மூடவும்", portalKicker: "சி.டி.ஆர். நிர்மல் குமார் அலுவலகம்",
     verifyTitle: "அடையாளத்தை உறுதிப்படுத்தவும்", verifyText: "குடிமக்கள் சேவையைப் பயன்படுத்த உங்கள் மின்னஞ்சலை உள்ளிடவும்.", mobileLabel: "கைபேசி எண் (விருப்பத்தேர்வு)",
@@ -321,13 +412,15 @@ export default function PoliticalPage() {
     fileTooLarge: "கோப்பின் அளவு 25MB-க்கு குறைவாக இருக்க வேண்டும்.",
     invalidFileType: "PDF, படங்கள் (JPG, PNG) அல்லது வீடியோ (MP4, MOV, WEBM) கோப்புகளை மட்டுமே பதிவேற்ற முடியும்."
   } : {
-    nav: ["Home", "About", "Energy & Law", "News", "Gallery", "My Petitions", "Connect"],
+    nav: ["Home", "About", "Energy & Law", "News", "Videos", "Gallery", "My Petitions", "Connect"],
     brandSubtitle: "PUBLIC SERVICE · TAMIL NADU", homeLabel: "CTR Nirmal Kumar home", navigationLabel: "Main navigation", languageLabel: "Choose language", login: "Login", getInTouch: "Get in touch",
     government: "GOVERNMENT OF TAMIL NADU", heroTop: "A future built", heroBottom: "around people.", ministerRole: "Hon’ble Minister for Energy Resources & Law", constituencyRole: "MLA · Thiruparankundram", heroIntro: "Committed to public service, responsible governance and the progress of Tamil Nadu.", submit: "Submit Petition", track: "Track Petition", meet: "Meet Nirmal Kumar", values: "SERVICE · INTEGRITY · PROGRESS", scroll: "SCROLL TO DISCOVER", scrollAbout: "Scroll to about",
     roleGovernment: "GOVERNMENT OF TAMIL NADU", minister: "Minister for Energy Resources & Law", legislature: "LEGISLATIVE ASSEMBLY", constituency: "Member for Thiruparankundram", party: "TAMILAGA VETTRI KAZHAGAM", jointSecretary: "Joint General Secretary",
     aboutIndex: "01 / ABOUT", imageAlt: "CTR Nirmal Kumar meeting with community members", peopleFirst: "PEOPLE\nFIRST", imageNote: "A commitment to listen, serve and move forward together.", aboutEyebrow: "A life in public service", aboutTop: "Leadership that", aboutBottom: "keeps people at the centre.", aboutLead: "C.T.R. Nirmal Kumar, B.E., LL.B., M.A., is committed to public service and the development of Tamil Nadu, with a focus on Energy Resources and Law.", aboutBody: "Through his public responsibilities, he works towards strengthening essential infrastructure, supporting sustainable energy initiatives and contributing to an effective legal and justice system. With a people-centric approach, he remains focused on addressing public needs and contributing to the welfare and progress of Tamil Nadu.", education: "EDUCATION", computerScience: "Computer Science", lawDegree: "Bachelor of Law", criminology: "Criminology & Police Administration",
     workEyebrow: "The work ahead", workTop: "Powering progress.", workBottom: "Strengthening justice.", workIntro: "Building a stronger, sustainable and just Tamil Nadu through dependable public infrastructure and institutions that serve everyone.", energy: "Energy Resources", energyText: "Supporting renewable energy development, reliable power infrastructure and sustainable energy for Tamil Nadu.", energyCaption: "A CLEANER, MORE RESILIENT FUTURE", law: "Law & Justice", lawText: "Strengthening legal administration, judicial infrastructure and access to an effective justice system.", lawCaption: "FAIRNESS · ACCESS · ACCOUNTABILITY", quote: "Development matters when every person can feel its impact.", quoteCaption: "A PEOPLE-FIRST APPROACH TO GOVERNANCE",
-    newsEyebrow: "From the constituency", newsTitle: "News &", newsBottom: "updates.", publicUpdate: "PUBLIC UPDATE", galleryEyebrow: "In the community", galleryTitle: "Moments of", galleryBottom: "service.",
+    newsEyebrow: "From the constituency", newsTitle: "News &", newsBottom: "updates.", publicUpdate: "PUBLIC UPDATE",
+    videosEyebrow: "Official Media", videosTitle: "Video", videosBottom: "dispatches.", videosBadge: "Direct Video Player", watchVideo: "Watch Video", watchOnYoutube: "Watch on YouTube", directHd: "Direct HD", closeVideo: "Close Video",
+    galleryEyebrow: "In the community", galleryTitle: "Moments of", galleryBottom: "service.",
     connectEyebrow: "Stay connected", connectTop: "Public service", connectBottom: "starts with a conversation.", connectText: "Follow CTR Nirmal Kumar for updates on the work, events and initiatives shaping Tamil Nadu.", socialNames: ["Facebook", "X / Twitter", "Instagram"], footerRole: "MINISTER FOR ENERGY RESOURCES & LAW · GOVERNMENT OF TAMIL NADU", backToTop: "BACK TO TOP",
     closePortal: "Close citizen portal", portalKicker: "OFFICE OF CTR NIRMAL KUMAR",
     verifyTitle: "Verify identity", verifyText: "Enter your email address to access the citizen portal.", mobileLabel: "Mobile number (Optional)",
@@ -372,7 +465,7 @@ export default function PoliticalPage() {
   };
 
   const nav = copy.nav
-    .map((label, index) => [label, ["#home", "#about", "#portfolio", "#news", "#gallery", null, "#connect"][index]])
+    .map((label, index) => [label, ["#home", "#about", "#portfolio", "#news", "#videos", "#gallery", null, "#connect"][index]])
     .filter(([, href]) => href);
 
   const mainSocialCards = [
@@ -488,10 +581,10 @@ export default function PoliticalPage() {
   useEffect(() => {
     // High-Performance Hardware-Accelerated Scroll-Trigger Reveal (Aadhav Flow)
     const headings = Array.from(document.querySelectorAll(
-      ".about-copy, .section-heading, .gallery-heading, .connect-header, .mla-office-details, .constituency-map-header"
+      ".about-copy, .section-heading, .videos-heading, .gallery-heading, .connect-header, .mla-office-details, .constituency-map-header"
     ));
     const cardGrids = Array.from(document.querySelectorAll(
-      ".mandate-strip, .portfolio-grid, .news-grid, .gallery-grid, .social-cards-grid, .education-items, .map-toolbar, .map-workspace-grid, .ward-stats-strip"
+      ".mandate-strip, .portfolio-grid, .news-grid, .videos-grid, .gallery-grid, .social-cards-grid, .education-items, .map-toolbar, .map-workspace-grid, .ward-stats-strip"
     ));
 
     headings.forEach((hdg) => hdg.classList.add("aadhav-heading-reveal"));
@@ -558,11 +651,12 @@ export default function PoliticalPage() {
   }, [language]);
 
   useEffect(() => {
-    if (!portalIntent && !activePhoto && !activeNews) return undefined;
+    if (!portalIntent && !activePhoto && !activeNews && !activeVideo) return undefined;
     const previousOverflow = document.body.style.overflow;
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
-        if (activeNews) setActiveNews(null);
+        if (activeVideo) setActiveVideo(null);
+        else if (activeNews) setActiveNews(null);
         else if (activePhoto) setActivePhoto(null);
         else closePortal();
       }
@@ -573,7 +667,7 @@ export default function PoliticalPage() {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [portalIntent, activePhoto, activeNews]);
+  }, [portalIntent, activePhoto, activeNews, activeVideo]);
 
   // Auto-fetch petitions when admin is in dashboard
   useEffect(() => {
@@ -1353,10 +1447,19 @@ export default function PoliticalPage() {
           <article
             className="news-card news-card-featured"
             key={item.title}
-            onClick={() => setActiveNews(item)}
+            onClick={() => {
+              setActiveNews(item);
+              setSelectedNewsPhoto(item.image);
+            }}
             role="button"
             tabIndex={0}
-            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActiveNews(item); } }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setActiveNews(item);
+                setSelectedNewsPhoto(item.image);
+              }
+            }}
             aria-label={tamil ? `${item.tamil} - முழு விவரம் வாசிக்க கிளிக் செய்க` : `${item.title} - Click to read full article`}
           >
             <div className={`news-image${item.portrait ? " news-image-portrait" : ""}`}>
@@ -1383,6 +1486,55 @@ export default function PoliticalPage() {
           </article>
         );
       })}</div>
+    </section>
+
+    <section className="videos-section section-pad" id="videos">
+      <div className="section-watermark-bg" aria-hidden="true">{tamil ? "காணொளிகள்" : "VIDEOS"}</div>
+      <div className="section-heading videos-heading">
+        <div>
+          <span className="eyebrow">{copy.videosEyebrow}</span>
+          <h2>{copy.videosTitle} <em>{copy.videosBottom}</em></h2>
+        </div>
+        <span className="section-badge-pill videos-badge-pill">{copy.videosBadge}</span>
+      </div>
+      <div className="videos-grid">
+        {officialVideos.map((vid, idx) => (
+          <article
+            key={vid.id}
+            className="video-card"
+            onClick={() => setActiveVideo(vid)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActiveVideo(vid); } }}
+            aria-label={tamil ? `${vid.tamil} - காணொளியை இயக்க கிளிக் செய்க` : `${vid.title} - Click to play video`}
+          >
+            <div className="video-card-thumb-wrap">
+              <img src={vid.thumbnail} alt={tamil ? vid.tamil : vid.title} loading="lazy" decoding="async" />
+              <div className="video-card-overlay">
+                <div className="video-card-play-btn" aria-label={copy.playVideo}>
+                  <Play size={26} fill="currentColor" strokeWidth={0} />
+                </div>
+              </div>
+              <span className="video-card-duration">{vid.duration}</span>
+              <span className="video-card-index">0{idx + 1}</span>
+            </div>
+            <div className="video-card-content">
+              <div className="video-card-meta">
+                <span className="video-card-date">{tamil ? vid.dateTamil : vid.date}</span>
+                <span className="video-card-category">{tamil ? vid.categoryTamil : vid.category}</span>
+              </div>
+              <h3 className="video-card-title">{tamil ? vid.tamil : vid.title}</h3>
+              <p className="video-card-desc">{tamil ? vid.descriptionTamil : vid.description}</p>
+              <div className="video-card-footer">
+                <span className="video-card-play-action">
+                  <Play size={14} fill="currentColor" strokeWidth={0} />
+                  <span>{copy.watchVideo}</span>
+                </span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
 
     <section className="gallery-section" id="gallery">
@@ -2090,7 +2242,7 @@ export default function PoliticalPage() {
 
           <div className="news-modal-image-wrapper">
             <img
-              src={activeNews.image}
+              src={selectedNewsPhoto || activeNews.image}
               alt={tamil ? activeNews.altTamil : activeNews.alt}
               className="news-modal-image"
             />
@@ -2119,6 +2271,48 @@ export default function PoliticalPage() {
               <p>{tamil ? activeNews.summaryTamil : activeNews.summary}</p>
             </div>
 
+            {/* If the news article has multiple photos (Photo Album) */}
+            {activeNews.photos && activeNews.photos.length > 1 && (
+              <div className="news-modal-gallery-album">
+                <div className="news-modal-album-heading">
+                  <span>📸 {tamil ? `நிகழ்வின் புகைப்பட ஆவணம் (${activeNews.photos.length} படங்கள்)` : `Event Photo Album (${activeNews.photos.length} Photos)`}</span>
+                </div>
+                <div className="news-modal-thumbnails">
+                  {activeNews.photos.map((photo, pIdx) => (
+                    <button
+                      key={pIdx}
+                      type="button"
+                      className={`news-thumb-btn${(selectedNewsPhoto || activeNews.image) === photo ? " is-active" : ""}`}
+                      onClick={() => setSelectedNewsPhoto(photo)}
+                      title={tamil ? `புகைப்படம் ${pIdx + 1}` : `Photo ${pIdx + 1}`}
+                    >
+                      <img src={photo} alt="" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* If the news article has a direct inspection video */}
+            {activeNews.videoUrl && (
+              <div className="news-modal-video-section">
+                <div className="news-modal-video-heading">
+                  <Play size={13} fill="currentColor" strokeWidth={0} />
+                  <span>{tamil ? "நேரடி கள ஆய்வு வீடியோ (Official Field Video)" : "Official Field Video"}</span>
+                </div>
+                <div className="news-modal-video-player-wrap">
+                  <video
+                    src={activeNews.videoUrl}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster={activeNews.image}
+                    className="news-modal-video-player"
+                  />
+                </div>
+              </div>
+            )}
+
             <div className="news-modal-footer">
               <button
                 type="button"
@@ -2132,6 +2326,84 @@ export default function PoliticalPage() {
         </div>
       </div>
     )}
+
+    {/* Direct Cinema Video Lightbox Modal */}
+    {activeVideo && (() => {
+      const isPortrait = activeVideo.orientation === "portrait";
+      return (
+        <div
+          className={`video-modal-backdrop${isPortrait ? " is-portrait-modal" : ""}`}
+          onClick={() => setActiveVideo(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="video-modal-title"
+        >
+          <div
+            className={`video-modal-dialog${isPortrait ? " is-portrait-dialog" : ""}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="video-modal-close"
+              onClick={() => setActiveVideo(null)}
+              aria-label={copy.closeVideo}
+            >
+              <X size={22} />
+            </button>
+
+            <div className={`video-modal-player-wrap${isPortrait ? " is-portrait-player" : ""}`}>
+              <video
+                key={activeVideo.id || activeVideo.videoUrl}
+                src={activeVideo.videoUrl}
+                controls
+                autoPlay
+                playsInline
+                preload="metadata"
+                poster={activeVideo.thumbnail}
+                className="video-modal-player"
+              >
+                Your browser does not support HTML5 direct video playback.
+              </video>
+            </div>
+
+            <div className="video-modal-body">
+              <div className="video-modal-meta-row">
+                <span className="video-modal-category-badge">
+                  {tamil ? activeVideo.categoryTamil : activeVideo.category}
+                </span>
+                <span className="video-modal-date-tag">
+                  {tamil ? activeVideo.dateTamil : activeVideo.date}
+                </span>
+                <span className="video-modal-duration-tag">
+                  {activeVideo.duration}
+                </span>
+                {isPortrait && (
+                  <span className="video-modal-reel-badge">9:16 Reel</span>
+                )}
+              </div>
+
+              <h2 id="video-modal-title" className="video-modal-title">
+                {tamil ? activeVideo.tamil : activeVideo.title}
+              </h2>
+
+              <p className="video-modal-desc">
+                {tamil ? activeVideo.descriptionTamil : activeVideo.description}
+              </p>
+
+              <div className="video-modal-footer">
+                <button
+                  type="button"
+                  className="video-modal-close-btn"
+                  onClick={() => setActiveVideo(null)}
+                >
+                  <span>{copy.closeVideo}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    })()}
 
     {/* Floating Back-To-Top Luxury Pill */}
     <button
