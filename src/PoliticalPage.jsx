@@ -332,6 +332,7 @@ export default function PoliticalPage() {
   const [selectedNewsPhoto, setSelectedNewsPhoto] = useState(null);
   const [activeVideo, setActiveVideo] = useState(null);
   const [attachedFile, setAttachedFile] = useState(null);
+  const [voiceNote, setVoiceNote] = useState(null);
 
   // WhatsApp Voice Note Recording State
   const [isRecording, setIsRecording] = useState(false);
@@ -590,6 +591,7 @@ export default function PoliticalPage() {
     setOtp("");
     setPetitionResult(null);
     setAttachedFile(null);
+    setVoiceNote(null);
     setLoading(false);
     setErrorMessage("");
     setSuccessMessage("");
@@ -847,12 +849,11 @@ export default function PoliticalPage() {
 
         const reader = new FileReader();
         reader.onload = () => {
-          setAttachedFile({
+          setVoiceNote({
             name: fileName,
             type: finalMime,
             size: blob.size,
             data: reader.result,
-            isVoiceNote: true,
             duration: recordingSecondsRef.current || 0
           });
 
@@ -946,6 +947,16 @@ export default function PoliticalPage() {
     if (voiceAudioRef.current) {
       voiceAudioRef.current.playbackRate = nextSpeed;
     }
+  };
+
+  const handleRemoveVoiceNote = () => {
+    if (voiceAudioRef.current) {
+      voiceAudioRef.current.pause();
+    }
+    setVoiceIsPlaying(false);
+    setVoiceCurrentTime(0);
+    setVoiceTotalDuration(0);
+    setVoiceNote(null);
   };
 
   // Helper for resilient JSON API requests with clear bilingual error messages
@@ -1355,8 +1366,7 @@ export default function PoliticalPage() {
         name: file.name,
         type: file.type || "application/octet-stream",
         size: file.size,
-        data: reader.result,
-        isVoiceNote: isAudioAttachment(file.name, file.type)
+        data: reader.result
       });
     };
     reader.onerror = () => {
@@ -1366,12 +1376,6 @@ export default function PoliticalPage() {
   };
 
   const handleRemoveFile = () => {
-    if (voiceAudioRef.current) {
-      voiceAudioRef.current.pause();
-    }
-    setVoiceIsPlaying(false);
-    setVoiceCurrentTime(0);
-    setVoiceTotalDuration(0);
     setAttachedFile(null);
   };
 
@@ -1397,16 +1401,22 @@ export default function PoliticalPage() {
     let currentIssue = issue.trim();
     let currentDetails = details.trim();
 
-    // If citizen recorded a voice note or attached an audio file, allow empty text by auto-filling friendly defaults
-    if (attachedFile && isAudioAttachment(attachedFile.name, attachedFile.type)) {
+    // If citizen recorded a voice note or attached a file, allow empty text by auto-filling friendly defaults
+    if (voiceNote || attachedFile) {
       if (!currentIssue || currentIssue.length < 3) {
-        currentIssue = tamil ? "குடிமக்கள் குரல் மனு (Voice Note)" : "Citizen Voice Grievance";
+        currentIssue = voiceNote
+          ? (tamil ? "குடிமக்கள் குரல் மனு (Voice Note)" : "Citizen Voice Grievance")
+          : (tamil ? "இணைக்கப்பட்ட மனு (Attached Grievance)" : "Attached Citizen Grievance");
         setIssue(currentIssue);
       }
       if (!currentDetails || currentDetails.length < 10) {
-        currentDetails = tamil
-          ? "குரல் பதிவில் முழு கோரிக்கையும் பதிவு செய்யப்பட்டுள்ளது (WhatsApp Voice Note Attached)."
-          : "Citizen grievance is recorded in the attached voice note.";
+        currentDetails = voiceNote
+          ? (tamil
+            ? "குரல் பதிவில் முழு கோரிக்கையும் பதிவு செய்யப்பட்டுள்ளது (WhatsApp Voice Note Attached)."
+            : "Citizen grievance is recorded in the attached voice note.")
+          : (tamil
+            ? "மனு விவரங்கள் இணைக்கப்பட்ட ஆவணத்தில் உள்ளன (Attached Document)."
+            : "Grievance details are in the attached document.");
         setDetails(currentDetails);
       }
     }
@@ -1477,11 +1487,17 @@ export default function PoliticalPage() {
           name: attachedFile.name,
           type: attachedFile.type,
           data: attachedFile.data
+        } : null,
+        voiceAttachment: voiceNote ? {
+          name: voiceNote.name,
+          type: voiceNote.type,
+          data: voiceNote.data
         } : null
       });
 
       setPetitionRef(submitData.referenceNo);
       setAttachedFile(null);
+      setVoiceNote(null);
       setPortalStage("submitted");
       setSuccessMessage(copy.petitionSaved);
     } catch (err) {
@@ -2065,8 +2081,8 @@ export default function PoliticalPage() {
 
           {/* WhatsApp Voice Grievance & File Attachment Section */}
           <div className="portal-voice-attachment-container">
-            {/* WhatsApp Voice Recording Box (When Idle) */}
-            {!attachedFile && !isRecording && (
+            {/* 1. WHATSAPP VOICE RECORDING SECTION */}
+            {!voiceNote && !isRecording && (
               <div className="portal-voice-record-card">
                 <div className="portal-voice-record-header">
                   <div className="portal-voice-record-title">
@@ -2139,12 +2155,12 @@ export default function PoliticalPage() {
               </div>
             )}
 
-            {/* If Audio / Voice Note is attached: WhatsApp Voice Note Player Card */}
-            {attachedFile && isAudioAttachment(attachedFile.name, attachedFile.type) && (
+            {/* If WhatsApp Voice Note Recorded: Voice Note Player Card */}
+            {voiceNote && (
               <div className="portal-voice-player-card">
                 <audio
                   ref={voiceAudioRef}
-                  src={attachedFile.data}
+                  src={voiceNote.data}
                   preload="metadata"
                   onTimeUpdate={() => {
                     if (voiceAudioRef.current) {
@@ -2154,8 +2170,8 @@ export default function PoliticalPage() {
                   onLoadedMetadata={() => {
                     if (voiceAudioRef.current && voiceAudioRef.current.duration && !isNaN(voiceAudioRef.current.duration)) {
                       setVoiceTotalDuration(voiceAudioRef.current.duration);
-                    } else if (attachedFile.duration) {
-                      setVoiceTotalDuration(attachedFile.duration);
+                    } else if (voiceNote.duration) {
+                      setVoiceTotalDuration(voiceNote.duration);
                     }
                   }}
                   onEnded={() => {
@@ -2169,12 +2185,12 @@ export default function PoliticalPage() {
                       <Mic size={13} style={{ marginRight: 4 }} />
                       {copy.voiceNoteAttached}
                     </span>
-                    <span className="portal-voice-filename">{attachedFile.name}</span>
+                    <span className="portal-voice-filename">{voiceNote.name}</span>
                   </div>
                   <button
                     type="button"
                     className="portal-voice-discard-btn"
-                    onClick={handleRemoveFile}
+                    onClick={handleRemoveVoiceNote}
                     title={copy.voiceReRecord}
                   >
                     <Trash2 size={13} />
@@ -2210,7 +2226,7 @@ export default function PoliticalPage() {
                     </div>
                     <div className="portal-voice-time-row">
                       <span>{formatAudioTime(voiceCurrentTime)}</span>
-                      <span>{formatAudioTime(voiceTotalDuration || attachedFile.duration || 0)}</span>
+                      <span>{formatAudioTime(voiceTotalDuration || voiceNote.duration || 0)}</span>
                     </div>
                   </div>
 
@@ -2226,75 +2242,73 @@ export default function PoliticalPage() {
               </div>
             )}
 
-            {/* Standard File Upload Container (Shows if not an audio note, or as alternative) */}
-            {!attachedFile && !isRecording && (
-              <div className="portal-upload-container" style={{ marginTop: 14 }}>
-                <span className="portal-upload-label">
-                  <Paperclip size={13} style={{ verticalAlign: "-2px", marginRight: 4 }} />
-                  {copy.attachDocument}
-                </span>
+            {/* 2. SUPPORTING DOCUMENT / PHOTO / VIDEO UPLOAD SECTION (ALWAYS AVAILABLE!) */}
+            <div className="portal-upload-container" style={{ marginTop: 14 }}>
+              <span className="portal-upload-label">
+                <Paperclip size={13} style={{ verticalAlign: "-2px", marginRight: 4 }} />
+                {copy.attachDocument}
+              </span>
+
+              {!attachedFile ? (
                 <label className="portal-upload-box" htmlFor="portal-file-input">
                   <input
                     id="portal-file-input"
                     type="file"
                     className="portal-file-hidden"
                     onChange={handleFileChange}
-                    accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.mp4,.mov,.webm,.3gp,.avi,.mkv,.mp3,.wav,.m4a,.aac,.ogg,video/*,image/*,audio/*"
+                    accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.mp4,.mov,.webm,.3gp,.avi,.mkv,video/*,image/*"
                   />
                   <UploadCloud size={22} className="portal-upload-icon" />
                   <span className="portal-upload-main-text">{copy.uploadClickText}</span>
                   <span className="portal-upload-sub-text">{copy.uploadFormats}</span>
                 </label>
-              </div>
-            )}
-
-            {/* Non-Voice File Preview (if attachedFile is not audio) */}
-            {attachedFile && !isAudioAttachment(attachedFile.name, attachedFile.type) && (
-              <div className="portal-upload-preview-wrapper" style={{ marginTop: 14 }}>
-                <div className="portal-upload-preview">
-                  <div className="portal-preview-info">
-                    {isVideoAttachment(attachedFile.name, attachedFile.type) ? (
-                      <Video size={18} className="portal-preview-icon portal-icon-video" />
-                    ) : (
-                      <FileText size={18} className="portal-preview-icon" />
-                    )}
-                    <div className="portal-preview-meta">
-                      <span className="portal-preview-filename" title={attachedFile.name}>{attachedFile.name}</span>
-                      <span className="portal-preview-size">
-                        {attachedFile.size > 1024 * 1024
-                          ? `${(attachedFile.size / (1024 * 1024)).toFixed(2)} MB`
-                          : `${(attachedFile.size / 1024).toFixed(1)} KB`}
-                      </span>
+              ) : (
+                <div className="portal-upload-preview-wrapper">
+                  <div className="portal-upload-preview">
+                    <div className="portal-preview-info">
+                      {isVideoAttachment(attachedFile.name, attachedFile.type) ? (
+                        <Video size={18} className="portal-preview-icon portal-icon-video" />
+                      ) : (
+                        <FileText size={18} className="portal-preview-icon" />
+                      )}
+                      <div className="portal-preview-meta">
+                        <span className="portal-preview-filename" title={attachedFile.name}>{attachedFile.name}</span>
+                        <span className="portal-preview-size">
+                          {attachedFile.size > 1024 * 1024
+                            ? `${(attachedFile.size / (1024 * 1024)).toFixed(2)} MB`
+                            : `${(attachedFile.size / 1024).toFixed(1)} KB`}
+                        </span>
+                      </div>
                     </div>
+                    <button
+                      type="button"
+                      className="portal-upload-remove-btn"
+                      onClick={handleRemoveFile}
+                      title={copy.removeAttachment}
+                    >
+                      <X size={14} />
+                      <span>{copy.removeAttachment}</span>
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    className="portal-upload-remove-btn"
-                    onClick={handleRemoveFile}
-                    title={copy.removeAttachment}
-                  >
-                    <X size={14} />
-                    <span>{copy.removeAttachment}</span>
-                  </button>
+                  {isVideoAttachment(attachedFile.name, attachedFile.type) && attachedFile.data && (
+                    <div className="portal-video-container">
+                      <video
+                        controls
+                        src={attachedFile.data}
+                        className="portal-video-player"
+                        preload="metadata"
+                      />
+                    </div>
+                  )}
                 </div>
-                {isVideoAttachment(attachedFile.name, attachedFile.type) && attachedFile.data && (
-                  <div className="portal-video-container">
-                    <video
-                      controls
-                      src={attachedFile.data}
-                      className="portal-video-player"
-                      preload="metadata"
-                    />
-                  </div>
-                )}
-              </div>
-            )}
+              )}
+            </div>
           </div>
 
           <button
             className="portal-submit"
             type="submit"
-            disabled={loading || !email.trim() || (!attachedFile && (!issue.trim() || !details.trim()))}
+            disabled={loading || !email.trim() || (!voiceNote && !attachedFile && (!issue.trim() || !details.trim()))}
           >
             {loading ? <><span className="portal-spinner" /> {copy.sendingOtp}</> : <><Mail size={16} /> {copy.sendOtp} <ArrowRight size={16} /></>}
           </button>
@@ -2306,11 +2320,18 @@ export default function PoliticalPage() {
           <h2 id="portal-title">{copy.otpTitle}</h2>
           <p>{copy.otpText}<strong>{email}</strong>.</p>
 
+          {voiceNote && (
+            <div className="portal-attached-tag portal-attached-voice-tag" style={{ background: "#f0fdf4", borderColor: "#86efac", color: "#166534" }}>
+              <Mic size={13} style={{ color: "#00a884", flexShrink: 0 }} />
+              <span>
+                {copy.voiceNoteAttached}: <strong>{voiceNote.name}</strong>
+              </span>
+            </div>
+          )}
+
           {attachedFile && (
             <div className="portal-attached-tag">
-              {isAudioAttachment(attachedFile.name, attachedFile.type) ? (
-                <Mic size={13} style={{ color: "#00a884", flexShrink: 0 }} />
-              ) : isVideoAttachment(attachedFile.name, attachedFile.type) ? (
+              {isVideoAttachment(attachedFile.name, attachedFile.type) ? (
                 <Video size={13} style={{ color: "#78221e", flexShrink: 0 }} />
               ) : (
                 <Paperclip size={13} style={{ flexShrink: 0 }} />
@@ -2530,14 +2551,44 @@ export default function PoliticalPage() {
                   <span style={{ color: "#796e63", fontSize: 11 }}>{new Date(petitionResult.createdAt).toLocaleDateString(tamil ? "ta-IN" : "en-IN", { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
                 </div>
 
-                {petitionResult.attachmentName && (
+                {/* 1. Recorded WhatsApp Voice Note (if present) */}
+                {(petitionResult.voiceAttachmentName || (isAudioAttachment(petitionResult.attachmentName) && petitionResult.attachmentData)) && (
+                  <div className="portal-field-row portal-attachment-field-row">
+                    <label>{copy.voiceRecordLabel}</label>
+                    <div className="portal-voice-tracking-card" style={{ marginTop: 4 }}>
+                      <div className="portal-voice-tracking-header">
+                        <Mic size={15} style={{ marginRight: 6, color: "#00a884" }} />
+                        <span>{tamil ? "வாட்ஸ்அப் குரல் மனு (WhatsApp Voice Note)" : "Citizen WhatsApp Voice Note"}</span>
+                      </div>
+                      <audio
+                        controls
+                        src={petitionResult.voiceAttachmentData || petitionResult.attachmentData}
+                        className="portal-voice-tracking-player"
+                        preload="metadata"
+                        style={{ width: "100%", marginTop: 8 }}
+                      />
+                      <div style={{ marginTop: 6, textAlign: "right" }}>
+                        <a
+                          href={petitionResult.voiceAttachmentData || petitionResult.attachmentData}
+                          download={petitionResult.voiceAttachmentName || (isAudioAttachment(petitionResult.attachmentName) ? petitionResult.attachmentName : `Voice_${petitionResult.referenceNo}.webm`)}
+                          className="portal-download-btn"
+                          style={{ display: "inline-flex" }}
+                        >
+                          <Download size={12} style={{ marginRight: 4 }} />
+                          <span>{copy.viewAttachment}</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* 2. Uploaded Document / Photo / Video (if present) */}
+                {petitionResult.attachmentName && (!isAudioAttachment(petitionResult.attachmentName) || petitionResult.voiceAttachmentName) && (
                   <div className="portal-field-row portal-attachment-field-row">
                     <label>{copy.attachDocument}</label>
                     <div className="portal-attached-download-card">
                       <div className="portal-attached-info">
-                        {isAudioAttachment(petitionResult.attachmentName, petitionResult.attachmentType) ? (
-                          <Mic size={16} className="portal-attached-icon portal-icon-audio" />
-                        ) : isVideoAttachment(petitionResult.attachmentName, petitionResult.attachmentType) ? (
+                        {isVideoAttachment(petitionResult.attachmentName, petitionResult.attachmentType) ? (
                           <Video size={16} className="portal-attached-icon portal-icon-video" />
                         ) : (
                           <FileText size={15} className="portal-attached-icon" />
@@ -2559,22 +2610,6 @@ export default function PoliticalPage() {
                         </a>
                       )}
                     </div>
-
-                    {isAudioAttachment(petitionResult.attachmentName, petitionResult.attachmentType) && petitionResult.attachmentData && (
-                      <div className="portal-voice-tracking-card" style={{ marginTop: 8 }}>
-                        <div className="portal-voice-tracking-header">
-                          <Mic size={14} style={{ marginRight: 5, color: "#00a884" }} />
-                          <span>{tamil ? "வாட்ஸ்அப் குரல் மனு (WhatsApp Voice Note)" : "Citizen WhatsApp Voice Note"}</span>
-                        </div>
-                        <audio
-                          controls
-                          src={petitionResult.attachmentData}
-                          className="portal-voice-tracking-player"
-                          preload="metadata"
-                          style={{ width: "100%", marginTop: 6 }}
-                        />
-                      </div>
-                    )}
 
                     {isVideoAttachment(petitionResult.attachmentName, petitionResult.attachmentType) && petitionResult.attachmentData && (
                       <div className="portal-video-container" style={{ marginTop: 8 }}>

@@ -389,7 +389,7 @@ app.post('/api/otp/verify', otpVerifyLimiter, async (req, res) => {
  */
 app.post('/api/petitions/submit', petitionActionLimiter, async (req, res) => {
   try {
-    const { verificationToken, email, phone, name, constituency, subject, details, category, department, attachment } = req.body;
+    const { verificationToken, email, phone, name, constituency, subject, details, category, department, attachment, voiceAttachment } = req.body;
 
     if (!verificationToken || typeof verificationToken !== 'string') {
       return res.status(401).json({
@@ -492,7 +492,7 @@ app.post('/api/petitions/submit', petitionActionLimiter, async (req, res) => {
     const cleanCategory = category ? category.trim() : 'Public Welfare';
     const cleanDepartment = department && department.trim() ? department.trim() : 'General Administration';
 
-    // Parse optional uploaded document/attachment
+    // Parse optional uploaded document/attachment (PDF, Image, Video, Doc)
     let cleanAttachmentName = null;
     let cleanAttachmentType = null;
     let cleanAttachmentData = null;
@@ -512,11 +512,38 @@ app.post('/api/petitions/submit', petitionActionLimiter, async (req, res) => {
       }
     }
 
+    // Parse optional WhatsApp Voice Note attachment
+    let cleanVoiceAttachmentName = null;
+    let cleanVoiceAttachmentType = null;
+    let cleanVoiceAttachmentData = null;
+
+    if (voiceAttachment && typeof voiceAttachment === 'object') {
+      if (voiceAttachment.name && typeof voiceAttachment.name === 'string') {
+        cleanVoiceAttachmentName = voiceAttachment.name.trim().slice(0, 255);
+      }
+      if (voiceAttachment.type && typeof voiceAttachment.type === 'string') {
+        cleanVoiceAttachmentType = voiceAttachment.type.trim().slice(0, 100);
+      }
+      if (voiceAttachment.data && typeof voiceAttachment.data === 'string') {
+        if (voiceAttachment.data.startsWith('data:') && voiceAttachment.data.length <= 40 * 1024 * 1024) {
+          cleanVoiceAttachmentData = voiceAttachment.data;
+        }
+      }
+    }
+
     // Insert petition
     const [petitionResult] = await pool.query(
-      `INSERT INTO petitions (reference_no, petitioner_id, email, phone, subject, description, category, department, status, attachment_name, attachment_type, attachment_data)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Received', ?, ?, ?)`,
-      [referenceNo, petitionerId, cleanEmail || null, cleanPhone || null, cleanSubject, cleanDetails, cleanCategory, cleanDepartment, cleanAttachmentName, cleanAttachmentType, cleanAttachmentData]
+      `INSERT INTO petitions (
+        reference_no, petitioner_id, email, phone, subject, description,
+        category, department, status,
+        attachment_name, attachment_type, attachment_data,
+        voice_attachment_name, voice_attachment_type, voice_attachment_data
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Received', ?, ?, ?, ?, ?, ?)`,
+      [
+        referenceNo, petitionerId, cleanEmail || null, cleanPhone || null, cleanSubject, cleanDetails, cleanCategory, cleanDepartment,
+        cleanAttachmentName, cleanAttachmentType, cleanAttachmentData,
+        cleanVoiceAttachmentName, cleanVoiceAttachmentType, cleanVoiceAttachmentData
+      ]
     );
 
     const petitionId = petitionResult.insertId;
@@ -543,6 +570,9 @@ app.post('/api/petitions/submit', petitionActionLimiter, async (req, res) => {
       attachmentName: cleanAttachmentName,
       attachmentType: cleanAttachmentType,
       attachmentData: cleanAttachmentData,
+      voiceAttachmentName: cleanVoiceAttachmentName,
+      voiceAttachmentType: cleanVoiceAttachmentType,
+      voiceAttachmentData: cleanVoiceAttachmentData,
       createdAt: new Date()
     }).catch((emailErr) => {
       // If email delivery fails, keep the petition safely stored in database and log the error
@@ -560,8 +590,11 @@ app.post('/api/petitions/submit', petitionActionLimiter, async (req, res) => {
         phone: cleanPhone ? `+91 ******${cleanPhone.slice(-4)}` : null,
         subject: cleanSubject,
         status: 'Received',
-        hasAttachment: !!cleanAttachmentName,
+        hasAttachment: !!(cleanAttachmentName || cleanVoiceAttachmentName),
+        hasDocAttachment: !!cleanAttachmentName,
+        hasVoiceAttachment: !!cleanVoiceAttachmentName,
         attachmentName: cleanAttachmentName,
+        voiceAttachmentName: cleanVoiceAttachmentName,
         createdAt: new Date().toISOString()
       }
     });
@@ -632,6 +665,7 @@ app.post('/api/petitions/track', petitionActionLimiter, async (req, res) => {
       SELECT p.id, p.reference_no, p.subject, p.description, p.category, COALESCE(p.department, 'General Administration') AS department, p.status,
              p.admin_notes, p.created_at, p.updated_at, p.email, p.phone,
              p.attachment_name, p.attachment_type, p.attachment_data,
+             p.voice_attachment_name, p.voice_attachment_type, p.voice_attachment_data,
              c.name AS petitioner_name, c.constituency
       FROM petitions p
       JOIN petitioners c ON p.petitioner_id = c.id
@@ -686,6 +720,9 @@ app.post('/api/petitions/track', petitionActionLimiter, async (req, res) => {
         attachmentName: petition.attachment_name || null,
         attachmentType: petition.attachment_type || null,
         attachmentData: petition.attachment_data || null,
+        voiceAttachmentName: petition.voice_attachment_name || null,
+        voiceAttachmentType: petition.voice_attachment_type || null,
+        voiceAttachmentData: petition.voice_attachment_data || null,
         history: history.map((item) => ({
           status: item.status,
           comments: item.comments,
@@ -890,6 +927,9 @@ app.get('/api/admin/petitions', requireAdminAuth, async (req, res) => {
         p.attachment_name,
         p.attachment_type,
         CASE WHEN p.attachment_data IS NOT NULL AND LENGTH(p.attachment_data) > 0 THEN TRUE ELSE FALSE END AS has_attachment,
+        p.voice_attachment_name,
+        p.voice_attachment_type,
+        CASE WHEN p.voice_attachment_data IS NOT NULL AND LENGTH(p.voice_attachment_data) > 0 THEN TRUE ELSE FALSE END AS has_voice_attachment,
         p.created_at,
         p.updated_at,
         COALESCE(c.name, 'பொதுமக்கள்') AS petitioner_name,
@@ -936,9 +976,13 @@ app.get('/api/admin/petitions', requireAdminAuth, async (req, res) => {
         department: r.department || 'General Administration',
         status: r.status,
         adminNotes: r.admin_notes,
-        hasAttachment: !!r.has_attachment,
+        hasAttachment: !!(r.has_attachment || r.has_voice_attachment),
+        hasDocAttachment: !!r.has_attachment,
+        hasVoiceAttachment: !!r.has_voice_attachment,
         attachmentName: r.attachment_name,
         attachmentType: r.attachment_type,
+        voiceAttachmentName: r.voice_attachment_name,
+        voiceAttachmentType: r.voice_attachment_type,
         createdAt: r.created_at,
         updatedAt: r.updated_at
       }))
@@ -973,6 +1017,9 @@ app.get('/api/admin/petitions/:id', requireAdminAuth, async (req, res) => {
         p.attachment_name,
         p.attachment_type,
         CASE WHEN p.attachment_data IS NOT NULL AND LENGTH(p.attachment_data) > 0 THEN TRUE ELSE FALSE END AS has_attachment,
+        p.voice_attachment_name,
+        p.voice_attachment_type,
+        CASE WHEN p.voice_attachment_data IS NOT NULL AND LENGTH(p.voice_attachment_data) > 0 THEN TRUE ELSE FALSE END AS has_voice_attachment,
         p.created_at,
         p.updated_at,
         COALESCE(c.name, 'பொதுமக்கள்') AS petitioner_name,
@@ -1020,11 +1067,13 @@ app.get('/api/admin/petitions/:id/attachment', requireAdminAuth, async (req, res
     const petitionId = parseInt(req.params.id, 10);
     const pool = await getPool();
     const [rows] = await pool.query(
-      `SELECT reference_no, attachment_name, attachment_type, attachment_data FROM petitions WHERE id = ? LIMIT 1`,
+      `SELECT reference_no, attachment_name, attachment_type, attachment_data,
+              voice_attachment_name, voice_attachment_type, voice_attachment_data
+       FROM petitions WHERE id = ? LIMIT 1`,
       [petitionId]
     );
 
-    if (rows.length === 0 || !rows[0].attachment_data) {
+    if (rows.length === 0 || (!rows[0].attachment_data && !rows[0].voice_attachment_data)) {
       return res.status(404).json({ success: false, message: 'இணைப்பு ஆவணம் எதுவும் இல்லை.' });
     }
 
@@ -1033,7 +1082,10 @@ app.get('/api/admin/petitions/:id/attachment', requireAdminAuth, async (req, res
       referenceNo: rows[0].reference_no,
       attachmentName: rows[0].attachment_name,
       attachmentType: rows[0].attachment_type,
-      attachmentData: rows[0].attachment_data
+      attachmentData: rows[0].attachment_data,
+      voiceAttachmentName: rows[0].voice_attachment_name,
+      voiceAttachmentType: rows[0].voice_attachment_type,
+      voiceAttachmentData: rows[0].voice_attachment_data
     });
   } catch (error) {
     console.error('[Admin Attachment Error]:', error.message);

@@ -139,6 +139,9 @@ async function createTables() {
         attachment_name VARCHAR(255) NULL,
         attachment_type VARCHAR(100) NULL,
         attachment_data LONGTEXT NULL,
+        voice_attachment_name VARCHAR(255) NULL,
+        voice_attachment_type VARCHAR(100) NULL,
+        voice_attachment_data LONGTEXT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         INDEX idx_petitions_ref (reference_no),
@@ -210,6 +213,12 @@ async function createTables() {
       const [attCols] = await conn.query(`SHOW COLUMNS FROM petitions LIKE 'attachment_name'`);
       if (attCols.length === 0) {
         await conn.query(`ALTER TABLE petitions ADD COLUMN attachment_name VARCHAR(255) NULL, ADD COLUMN attachment_type VARCHAR(100) NULL, ADD COLUMN attachment_data LONGTEXT NULL`);
+      }
+
+      // Migration: Independent Voice Note Attachment fields (supports both document upload AND voice note simultaneously)
+      const [voiceCols] = await conn.query(`SHOW COLUMNS FROM petitions LIKE 'voice_attachment_name'`);
+      if (voiceCols.length === 0) {
+        await conn.query(`ALTER TABLE petitions ADD COLUMN voice_attachment_name VARCHAR(255) NULL, ADD COLUMN voice_attachment_type VARCHAR(100) NULL, ADD COLUMN voice_attachment_data LONGTEXT NULL`);
       }
 
       // Migration: Department classification and assignment

@@ -662,6 +662,9 @@ export async function sendAdminPetitionNotificationEmail({
   attachmentName,
   attachmentType,
   attachmentData,
+  voiceAttachmentName,
+  voiceAttachmentType,
+  voiceAttachmentData,
   createdAt = new Date()
 }) {
   const status = getSmtpStatus();
@@ -699,7 +702,7 @@ export async function sendAdminPetitionNotificationEmail({
   const cleanSubject = subject ? subject.trim() : 'No Subject';
   const cleanDetails = details ? details.trim() : 'No details provided.';
 
-  // Prepare file attachment if provided
+  // Prepare file attachments (supports uploaded document AND recorded voice note)
   const mailAttachments = [];
   if (attachmentData && typeof attachmentData === 'string' && attachmentData.includes('base64,')) {
     try {
@@ -713,7 +716,23 @@ export async function sendAdminPetitionNotificationEmail({
         });
       }
     } catch (attErr) {
-      console.warn(`[Admin Notification] Could not process attachment for ${referenceNo}:`, attErr.message);
+      console.warn(`[Admin Notification] Could not process document attachment for ${referenceNo}:`, attErr.message);
+    }
+  }
+
+  if (voiceAttachmentData && typeof voiceAttachmentData === 'string' && voiceAttachmentData.includes('base64,')) {
+    try {
+      const parts = voiceAttachmentData.split('base64,');
+      const base64Content = parts[1];
+      if (base64Content) {
+        mailAttachments.push({
+          filename: voiceAttachmentName || 'voice_petition.webm',
+          content: Buffer.from(base64Content, 'base64'),
+          contentType: voiceAttachmentType || 'audio/webm'
+        });
+      }
+    } catch (attErr) {
+      console.warn(`[Admin Notification] Could not process voice attachment for ${referenceNo}:`, attErr.message);
     }
   }
 
@@ -823,10 +842,10 @@ ${cleanDetails}
 
               <!-- Attachment Section -->
               <h2 style="margin:26px 0 10px 0;color:#78221e;font-size:16px;font-weight:700;">
-                Attached Documents / Media
+                Attached Documents & Voice Notes
               </h2>
               ${attachmentName ? `
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:14px 18px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:14px 18px;margin-bottom:10px;">
                 <tr>
                   <td style="font-size:13px;color:#334155;">
                     <div style="font-weight:700;color:#0f172a;font-size:13.5px;">
@@ -838,11 +857,28 @@ ${cleanDetails}
                   </td>
                 </tr>
               </table>
-              ` : `
+              ` : ''}
+
+              ${voiceAttachmentName ? `
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f0fdf4;border:1px solid #86efac;border-left:4px solid #16a34a;border-radius:6px;padding:14px 18px;margin-bottom:10px;">
+                <tr>
+                  <td style="font-size:13px;color:#166534;">
+                    <div style="font-weight:700;color:#14532d;font-size:13.5px;">
+                      &#127908; Citizen Voice Grievance (WhatsApp Audio): ${voiceAttachmentName}
+                    </div>
+                    <div style="font-size:11.5px;color:#15803d;margin-top:4px;">
+                      Audio recording attached directly to this email &middot; Play or download from attachments
+                    </div>
+                  </td>
+                </tr>
+              </table>
+              ` : ''}
+
+              ${!attachmentName && !voiceAttachmentName ? `
               <div style="background-color:#fbf9f5;border:1px dashed #d5c8b5;padding:12px 16px;border-radius:6px;color:#796e63;font-size:12.5px;font-style:italic;">
-                No supporting documents were attached with this petition.
+                No supporting documents or voice notes were attached with this petition.
               </div>
-              `}
+              ` : ''}
 
               <!-- Database & Portal Assurance -->
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f0fdf4;border-left:3px solid #16a34a;padding:12px 16px;margin:26px 0 0 0;border-radius:4px;">

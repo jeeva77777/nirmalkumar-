@@ -852,29 +852,24 @@ export default function AdminApp() {
                         {p.phone && <span>📞 {p.phone}</span>}
                         {p.email && <span>✉️ {p.email}</span>}
                       </span>
-                      {p.hasAttachment && (
-                        <span
-                          className={isAudioAttachment(p.attachmentName) ? "admin-card-attachment-tag admin-card-voice-tag" : "admin-card-attachment-tag"}
-                          title={p.attachmentName || "Attachment"}
-                        >
-                          {isAudioAttachment(p.attachmentName) ? (
-                            <>
-                              <Mic size={12} style={{ marginRight: 2 }} />
-                              {tamil ? "குரல் மனு" : "Voice Note"}
-                            </>
-                          ) : isVideoAttachment(p.attachmentName) ? (
-                            <>
+                      <div style={{ display: "inline-flex", gap: 5, flexWrap: "wrap", alignItems: "center" }}>
+                        {(p.hasVoiceAttachment || isAudioAttachment(p.attachmentName)) && (
+                          <span className="admin-card-attachment-tag admin-card-voice-tag" title={p.voiceAttachmentName || "Voice Note"}>
+                            <Mic size={12} style={{ marginRight: 2 }} />
+                            {tamil ? "குரல் பதிவு" : "Voice Note"}
+                          </span>
+                        )}
+                        {(p.hasDocAttachment || (p.hasAttachment && !isAudioAttachment(p.attachmentName))) && (
+                          <span className="admin-card-attachment-tag" title={p.attachmentName || "Attachment"}>
+                            {isVideoAttachment(p.attachmentName) ? (
                               <Video size={12} style={{ marginRight: 2 }} />
-                              {tamil ? "வீடியோ" : "Video"}
-                            </>
-                          ) : (
-                            <>
+                            ) : (
                               <Paperclip size={12} style={{ marginRight: 2 }} />
-                              {tamil ? "ஆவணம்" : "Doc"}
-                            </>
-                          )}
-                        </span>
-                      )}
+                            )}
+                            {isVideoAttachment(p.attachmentName) ? (tamil ? "வீடியோ" : "Video") : (tamil ? "ஆவணம்" : "Doc")}
+                          </span>
+                        )}
+                      </div>
                     </div>
 
                     {p.adminNotes && (
@@ -976,89 +971,95 @@ export default function AdminApp() {
                     <span>{tamil ? "இணைப்பு ஆவணம் பதிவிறக்கப்படுகிறது..." : "Loading attachment..."}</span>
                   </div>
                 ) : attachmentData ? (
-                  <div className="admin-attachment-preview">
-                    {attachmentData.type?.startsWith("image/") || /\.(jpg|jpeg|png|webp)$/i.test(attachmentData.name || "") ? (
-                      <div className="admin-att-image-box">
-                        <img
-                          src={attachmentData.data}
-                          alt={attachmentData.name}
-                          className="admin-att-img"
-                          onClick={() => setActivePhoto(attachmentData.data)}
-                          title={tamil ? "பெரிதாக்க கிளிக் செய்க" : "Click to view full size"}
-                        />
-                        <div className="admin-att-actions">
-                          <span>{attachmentData.name}</span>
-                          <a
-                            href={attachmentData.data}
-                            download={attachmentData.name || `Petition_${selectedPetition.referenceNo}_Attachment.jpg`}
-                            className="portal-download-btn"
-                          >
-                            <Download size={13} style={{ marginRight: 4, verticalAlign: "-2px" }} />
-                            {tamil ? "பதிவிறக்கம்" : "Download"}
-                          </a>
-                        </div>
-                      </div>
-                    ) : isAudioAttachment(attachmentData.name, attachmentData.type) ? (
+                  <div className="admin-attachment-preview" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                    {/* 1. Recorded WhatsApp Voice Note (if present) */}
+                    {(attachmentData.voiceAttachmentData || (isAudioAttachment(attachmentData.name, attachmentData.type) && attachmentData.data)) && (
                       <div className="admin-att-audio-box">
                         <div className="admin-att-audio-header">
                           <div className="admin-att-audio-badge">
                             <Mic size={15} style={{ marginRight: 5 }} />
                             <span>{tamil ? "வாட்ஸ்அப் குரல் மனு (WhatsApp Voice Note)" : "Citizen WhatsApp Voice Note"}</span>
                           </div>
-                          <span className="admin-att-audio-name">{attachmentData.name}</span>
+                          <span className="admin-att-audio-name">{attachmentData.voiceAttachmentName || attachmentData.name}</span>
                         </div>
                         <audio
                           controls
-                          src={attachmentData.data}
+                          src={attachmentData.voiceAttachmentData || attachmentData.data}
                           className="admin-att-audio-player"
                           style={{ width: "100%", marginTop: 10, borderRadius: 8 }}
                         />
                         <div className="admin-att-actions" style={{ marginTop: 10 }}>
                           <a
-                            href={attachmentData.data}
-                            download={attachmentData.name || `Petition_${selectedPetition.referenceNo}_Voice.webm`}
+                            href={attachmentData.voiceAttachmentData || attachmentData.data}
+                            download={attachmentData.voiceAttachmentName || (isAudioAttachment(attachmentData.name) ? attachmentData.name : `Voice_${selectedPetition.referenceNo}.webm`)}
                             className="portal-download-btn"
                           >
                             <Download size={13} style={{ marginRight: 4, verticalAlign: "-2px" }} />
-                            {tamil ? "பதிவிறக்கம்" : "Download"}
+                            {tamil ? "பதிவிறக்கம்" : "Download Voice"}
                           </a>
                         </div>
                       </div>
-                    ) : isVideoAttachment(attachmentData.name, attachmentData.type) ? (
-                      <div className="admin-att-video-box">
-                        <video
-                          controls
-                          src={attachmentData.data}
-                          style={{ width: "100%", maxHeight: 320, borderRadius: 8, background: "#000" }}
-                        />
-                        <div className="admin-att-actions" style={{ marginTop: 10 }}>
-                          <span>{attachmentData.name}</span>
+                    )}
+
+                    {/* 2. Uploaded Document / Photo / Video (if present) */}
+                    {attachmentData.data && (!isAudioAttachment(attachmentData.name, attachmentData.type) || attachmentData.voiceAttachmentData) && (
+                      attachmentData.type?.startsWith("image/") || /\.(jpg|jpeg|png|webp)$/i.test(attachmentData.name || "") ? (
+                        <div className="admin-att-image-box">
+                          <img
+                            src={attachmentData.data}
+                            alt={attachmentData.name}
+                            className="admin-att-img"
+                            onClick={() => setActivePhoto(attachmentData.data)}
+                            title={tamil ? "பெரிதாக்க கிளிக் செய்க" : "Click to view full size"}
+                          />
+                          <div className="admin-att-actions">
+                            <span>{attachmentData.name}</span>
+                            <a
+                              href={attachmentData.data}
+                              download={attachmentData.name || `Petition_${selectedPetition.referenceNo}_Attachment.jpg`}
+                              className="portal-download-btn"
+                            >
+                              <Download size={13} style={{ marginRight: 4, verticalAlign: "-2px" }} />
+                              {tamil ? "பதிவிறக்கம்" : "Download"}
+                            </a>
+                          </div>
+                        </div>
+                      ) : isVideoAttachment(attachmentData.name, attachmentData.type) ? (
+                        <div className="admin-att-video-box">
+                          <video
+                            controls
+                            src={attachmentData.data}
+                            style={{ width: "100%", maxHeight: 320, borderRadius: 8, background: "#000" }}
+                          />
+                          <div className="admin-att-actions" style={{ marginTop: 10 }}>
+                            <span>{attachmentData.name}</span>
+                            <a
+                              href={attachmentData.data}
+                              download={attachmentData.name || `Petition_${selectedPetition.referenceNo}_Video.mp4`}
+                              className="portal-download-btn"
+                            >
+                              <Download size={13} style={{ marginRight: 4, verticalAlign: "-2px" }} />
+                              {tamil ? "பதிவிறக்கம்" : "Download"}
+                            </a>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="admin-att-file-box">
+                          <FileText size={32} className="admin-file-icon" />
+                          <div className="admin-file-info">
+                            <strong>{attachmentData.name}</strong>
+                            <small>{attachmentData.type || "Document"}</small>
+                          </div>
                           <a
                             href={attachmentData.data}
-                            download={attachmentData.name || `Petition_${selectedPetition.referenceNo}_Video.mp4`}
+                            download={attachmentData.name || `Petition_${selectedPetition.referenceNo}_Doc.pdf`}
                             className="portal-download-btn"
                           >
                             <Download size={13} style={{ marginRight: 4, verticalAlign: "-2px" }} />
                             {tamil ? "பதிவிறக்கம்" : "Download"}
                           </a>
                         </div>
-                      </div>
-                    ) : (
-                      <div className="admin-att-file-box">
-                        <FileText size={32} className="admin-file-icon" />
-                        <div className="admin-file-info">
-                          <strong>{attachmentData.name}</strong>
-                          <small>{attachmentData.type || "Document"}</small>
-                        </div>
-                        <a
-                          href={attachmentData.data}
-                          download={attachmentData.name || `Petition_${selectedPetition.referenceNo}_Doc.pdf`}
-                          className="portal-download-btn"
-                        >
-                          <Download size={13} style={{ marginRight: 4, verticalAlign: "-2px" }} />
-                          {tamil ? "பதிவிறக்கம்" : "Download"}
-                        </a>
-                      </div>
+                      )
                     )}
                   </div>
                 ) : selectedPetition.hasAttachment ? (
