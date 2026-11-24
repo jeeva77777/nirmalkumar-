@@ -2567,15 +2567,15 @@ export default function PoliticalPage() {
                         preload="metadata"
                         style={{ width: "100%", marginTop: 8 }}
                       />
-                      <div style={{ marginTop: 6, textAlign: "right" }}>
+                      <div style={{ marginTop: 8, textAlign: "right" }}>
                         <a
                           href={petitionResult.voiceAttachmentData || petitionResult.attachmentData}
                           download={petitionResult.voiceAttachmentName || (isAudioAttachment(petitionResult.attachmentName) ? petitionResult.attachmentName : `Voice_${petitionResult.referenceNo}.webm`)}
-                          className="portal-download-btn"
+                          className="portal-download-btn portal-download-voice-btn"
                           style={{ display: "inline-flex" }}
                         >
-                          <Download size={12} style={{ marginRight: 4 }} />
-                          <span>{copy.viewAttachment}</span>
+                          <Download size={13} style={{ marginRight: 4 }} />
+                          <span>{tamil ? "குரல் பதிவு பதிவிறக்கம்" : "Download Voice Note"}</span>
                         </a>
                       </div>
                     </div>

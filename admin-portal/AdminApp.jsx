@@ -992,10 +992,10 @@ export default function AdminApp() {
                           <a
                             href={attachmentData.voiceAttachmentData || attachmentData.data}
                             download={attachmentData.voiceAttachmentName || (isAudioAttachment(attachmentData.name) ? attachmentData.name : `Voice_${selectedPetition.referenceNo}.webm`)}
-                            className="portal-download-btn"
+                            className="portal-download-btn portal-download-voice-btn"
                           >
                             <Download size={13} style={{ marginRight: 4, verticalAlign: "-2px" }} />
-                            {tamil ? "பதிவிறக்கம்" : "Download Voice"}
+                            {tamil ? "குரல் பதிவு பதிவிறக்கம்" : "Download Voice"}
                           </a>
                         </div>
                       </div>
