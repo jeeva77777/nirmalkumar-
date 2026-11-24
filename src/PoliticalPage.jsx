@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import ConstituencyMap from "./ConstituencyMap.jsx";
 import MlaOfficeSection from "./MlaOfficeSection.jsx";
 import {
@@ -32,17 +32,24 @@ import {
   Mail,
   Menu,
   MessageSquare,
+  Mic,
+  MicOff,
   Paperclip,
+  Pause,
   Phone,
   Play,
   RefreshCw,
+  RotateCcw,
   Scale,
   Search,
   ShieldCheck,
+  Square,
   Sun,
+  Trash2,
   UploadCloud,
   User,
   Video,
+  Volume2,
   X,
   Youtube
 } from "lucide-react";
@@ -59,6 +66,8 @@ const PETITION_DEPARTMENTS = [
   { key: "Education & Youth Welfare", ta: "கல்வி & இளைஞர் நலம் (Education & Youth)", en: "Education & Youth Welfare" },
   { key: "Others", ta: "மற்றவை (Others)", en: "Others" }
 ];
+
+const WAVE_BARS = [12, 18, 28, 14, 22, 32, 18, 24, 38, 20, 26, 16, 30, 22, 14, 28, 36, 18, 24, 30, 16, 22, 28, 14];
 
 const media = "https://ctrnirmalkumar.com/wp-content/uploads/2026/";
 const stories = [
@@ -324,6 +333,22 @@ export default function PoliticalPage() {
   const [activeVideo, setActiveVideo] = useState(null);
   const [attachedFile, setAttachedFile] = useState(null);
 
+  // WhatsApp Voice Note Recording State
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordingSeconds, setRecordingSeconds] = useState(0);
+  const [recordingError, setRecordingError] = useState("");
+  const [voiceIsPlaying, setVoiceIsPlaying] = useState(false);
+  const [voiceSpeed, setVoiceSpeed] = useState(1);
+  const [voiceCurrentTime, setVoiceCurrentTime] = useState(0);
+  const [voiceTotalDuration, setVoiceTotalDuration] = useState(0);
+
+  const mediaRecorderRef = useRef(null);
+  const audioChunksRef = useRef([]);
+  const recordingTimerRef = useRef(null);
+  const recordingSecondsRef = useRef(0);
+  const mediaStreamRef = useRef(null);
+  const voiceAudioRef = useRef(null);
+
   // MLA Constituency Office Admin State
   const [adminToken, setAdminToken] = useState(() => {
     try {
@@ -410,7 +435,18 @@ export default function PoliticalPage() {
     playVideo: "வீடியோவை இயக்கவும்",
     hasAttachmentTag: "ஆவணம் / வீடியோ இணைக்கப்பட்டுள்ளது",
     fileTooLarge: "கோப்பின் அளவு 25MB-க்கு குறைவாக இருக்க வேண்டும்.",
-    invalidFileType: "PDF, படங்கள் (JPG, PNG) அல்லது வீடியோ (MP4, MOV, WEBM) கோப்புகளை மட்டுமே பதிவேற்ற முடியும்."
+    invalidFileType: "PDF, படங்கள் (JPG, PNG), ஆடியோ அல்லது வீடியோ (MP4, MOV, WEBM) கோப்புகளை மட்டுமே பதிவேற்ற முடியும்.",
+    voiceRecordLabel: "வாட்ஸ்அப் பாணியில் குரல் மனு பதிவு (Voice Note)",
+    voiceRecordHint: "எழுத சிரமமாக உள்ளதா? மைக்ரோஃபோன் மூலம் உங்கள் கோரிக்கையை நேரடியாகப் பேசி மனுவாக அனுப்பலாம்.",
+    voiceStartRecord: "குரல் பதிவு செய்ய கிளிக் செய்யவும் (Tap to Record)",
+    voiceRecording: "குரல் பதிவாகிறது...",
+    voiceCancel: "ரத்து செய்",
+    voiceDone: "முடிக்க & சேமிக்க",
+    voicePlaybackSpeed: "வேகம்",
+    voiceReRecord: "அழித்து மீண்டும் பதிவு செய்க",
+    voiceNoteAttached: "குரல் மனு இணைக்கப்பட்டது (WhatsApp Audio)",
+    voicePlayNote: "குரல் மனுவை இயக்கவும்",
+    voiceMaxLimit: "அதிகபட்ச பதிவு நேரம்: 5 நிமிடங்கள்"
   } : {
     nav: ["Home", "About", "Energy & Law", "News", "Videos", "Gallery", "My Petitions", "Connect"],
     brandSubtitle: "PUBLIC SERVICE · TAMIL NADU", homeLabel: "CTR Nirmal Kumar home", navigationLabel: "Main navigation", languageLabel: "Choose language", login: "Login", getInTouch: "Get in touch",
@@ -461,7 +497,18 @@ export default function PoliticalPage() {
     playVideo: "Play Video",
     hasAttachmentTag: "Document / Video Attached",
     fileTooLarge: "File size exceeds 25MB limit. Please choose a smaller file.",
-    invalidFileType: "Only PDF, images (JPG, PNG, WEBP), or videos (MP4, MOV, WEBM) are allowed."
+    invalidFileType: "Only PDF, images (JPG, PNG, WEBP), audio or videos (MP4, MOV, WEBM) are allowed.",
+    voiceRecordLabel: "WhatsApp Voice Grievance (Voice Note)",
+    voiceRecordHint: "Difficulty typing? Speak your grievance directly using your microphone.",
+    voiceStartRecord: "Tap to Record Voice Note",
+    voiceRecording: "Recording in progress...",
+    voiceCancel: "Cancel",
+    voiceDone: "Stop & Save",
+    voicePlaybackSpeed: "Speed",
+    voiceReRecord: "Delete & Re-record",
+    voiceNoteAttached: "Voice Note Attached (WhatsApp Audio)",
+    voicePlayNote: "Play Voice Note",
+    voiceMaxLimit: "Maximum recording duration: 5 minutes"
   };
 
   const nav = copy.nav
@@ -549,9 +596,41 @@ export default function PoliticalPage() {
     setCooldown(0);
     setCopied(false);
     setMenuOpen(false);
+    setIsRecording(false);
+    setRecordingSeconds(0);
+    setRecordingError("");
+    setVoiceIsPlaying(false);
+    setVoiceCurrentTime(0);
+    setVoiceTotalDuration(0);
+    if (recordingTimerRef.current) {
+      clearInterval(recordingTimerRef.current);
+      recordingTimerRef.current = null;
+    }
+    if (mediaStreamRef.current) {
+      mediaStreamRef.current.getTracks().forEach((track) => track.stop());
+      mediaStreamRef.current = null;
+    }
   };
 
-  const closePortal = () => setPortalIntent(null);
+  const closePortal = () => {
+    setPortalIntent(null);
+    if (isRecording) {
+      cancelVoiceRecording();
+    }
+    if (voiceAudioRef.current) {
+      voiceAudioRef.current.pause();
+    }
+    setVoiceIsPlaying(false);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (recordingTimerRef.current) clearInterval(recordingTimerRef.current);
+      if (mediaStreamRef.current) {
+        mediaStreamRef.current.getTracks().forEach((track) => track.stop());
+      }
+    };
+  }, []);
 
   useEffect(() => {
     let ticking = false;
@@ -684,10 +763,189 @@ export default function PoliticalPage() {
     const match = upper.match(/CTR-\d{4}-\d{6}/);
     return match ? match[0] : upper;
   };
+  const isAudioAttachment = (filename, mimeType) => {
+    if (mimeType && mimeType.startsWith("audio/")) return true;
+    if (filename && (filename.toLowerCase().includes("voice_petition") || filename.toLowerCase().includes("voice_note"))) return true;
+    if (!filename) return false;
+    return /\.(ogg|mp3|wav|m4a|aac|opus|flac)$/i.test(filename) || (/\.webm$/i.test(filename) && mimeType && mimeType.startsWith("audio/"));
+  };
+
   const isVideoAttachment = (filename, mimeType) => {
     if (mimeType && mimeType.startsWith("video/")) return true;
+    if (mimeType && mimeType.startsWith("audio/")) return false;
+    if (filename && (filename.toLowerCase().includes("voice_petition") || filename.toLowerCase().includes("voice_note"))) return false;
     if (!filename) return false;
-    return /\.(mp4|mov|webm|3gp|avi|mkv|m4v)$/i.test(filename);
+    return /\.(mp4|mov|3gp|avi|mkv|m4v)$/i.test(filename) || (/\.webm$/i.test(filename) && (!mimeType || mimeType.startsWith("video/")));
+  };
+
+  const formatAudioTime = (seconds) => {
+    if (isNaN(seconds) || seconds < 0) return "00:00";
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
+  };
+
+  const startVoiceRecording = async () => {
+    setRecordingError("");
+    if (typeof navigator === "undefined" || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setRecordingError(
+        tamil
+          ? "உங்கள் உலாவியில் ஆடியோ பதிவு வசதி ஆதரிக்கப்படவில்லை."
+          : "Audio recording is not supported in this browser."
+      );
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true
+        }
+      });
+      mediaStreamRef.current = stream;
+
+      const mimeCandidates = [
+        "audio/webm;codecs=opus",
+        "audio/webm",
+        "audio/mp4",
+        "audio/ogg;codecs=opus",
+        "audio/ogg"
+      ];
+      let selectedMime = "";
+      if (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported) {
+        selectedMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || "";
+      }
+
+      const recorder = selectedMime
+        ? new MediaRecorder(stream, { mimeType: selectedMime })
+        : new MediaRecorder(stream);
+      mediaRecorderRef.current = recorder;
+      audioChunksRef.current = [];
+
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) {
+          audioChunksRef.current.push(e.data);
+        }
+      };
+
+      recorder.onstop = () => {
+        const finalMime = recorder.mimeType || selectedMime || "audio/webm";
+        const blob = new Blob(audioChunksRef.current, { type: finalMime });
+
+        if (mediaStreamRef.current) {
+          mediaStreamRef.current.getTracks().forEach((track) => track.stop());
+          mediaStreamRef.current = null;
+        }
+
+        if (blob.size === 0) return;
+
+        const ext = finalMime.includes("mp4") ? "m4a" : finalMime.includes("ogg") ? "ogg" : "webm";
+        const timestamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
+        const fileName = `Voice_Petition_${timestamp}.${ext}`;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          setAttachedFile({
+            name: fileName,
+            type: finalMime,
+            size: blob.size,
+            data: reader.result,
+            isVoiceNote: true,
+            duration: recordingSecondsRef.current || 0
+          });
+
+          // Auto-fill subject & details if empty for smooth voice-only petition submission
+          setIssue((prev) => (!prev || prev.trim().length < 3 ? (tamil ? "குடிமக்கள் குரல் மனு (Voice Note)" : "Citizen Voice Grievance") : prev));
+          setDetails((prev) => (!prev || prev.trim().length < 10 ? (tamil ? "குரல் பதிவில் முழு கோரிக்கையும் பதிவு செய்யப்பட்டுள்ளது (WhatsApp Voice Note Attached)." : "Citizen grievance is recorded in the attached voice note.") : prev));
+        };
+        reader.readAsDataURL(blob);
+      };
+
+      recorder.start(250);
+      setIsRecording(true);
+      setRecordingSeconds(0);
+      recordingSecondsRef.current = 0;
+
+      if (recordingTimerRef.current) clearInterval(recordingTimerRef.current);
+      recordingTimerRef.current = setInterval(() => {
+        setRecordingSeconds((prev) => {
+          const next = prev + 1;
+          recordingSecondsRef.current = next;
+          // 5 minute max safeguard (300 seconds)
+          if (next >= 300) {
+            stopVoiceRecording();
+          }
+          return next;
+        });
+      }, 1000);
+    } catch (err) {
+      console.error("Mic access error:", err);
+      if (err.name === "NotAllowedError" || err.name === "PermissionDeniedError") {
+        setRecordingError(
+          tamil
+            ? "மைக்ரோஃபோன் அனுமதி மறுக்கப்பட்டது. பிரவுசர் அமைப்பில் மைக்கை அனுமதிக்கவும்."
+            : "Microphone access denied. Please allow microphone permission in your browser."
+        );
+      } else {
+        setRecordingError(
+          tamil ? `மைக்ரோஃபோன் பிழை: ${err.message}` : `Microphone error: ${err.message}`
+        );
+      }
+    }
+  };
+
+  const stopVoiceRecording = () => {
+    if (recordingTimerRef.current) {
+      clearInterval(recordingTimerRef.current);
+      recordingTimerRef.current = null;
+    }
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
+      mediaRecorderRef.current.stop();
+    }
+    setIsRecording(false);
+  };
+
+  const cancelVoiceRecording = () => {
+    if (recordingTimerRef.current) {
+      clearInterval(recordingTimerRef.current);
+      recordingTimerRef.current = null;
+    }
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
+      mediaRecorderRef.current.stop();
+    }
+    if (mediaStreamRef.current) {
+      mediaStreamRef.current.getTracks().forEach((track) => track.stop());
+      mediaStreamRef.current = null;
+    }
+    audioChunksRef.current = [];
+    setIsRecording(false);
+    setRecordingSeconds(0);
+    recordingSecondsRef.current = 0;
+  };
+
+  const toggleVoicePlayback = () => {
+    if (!voiceAudioRef.current) return;
+    if (voiceIsPlaying) {
+      voiceAudioRef.current.pause();
+      setVoiceIsPlaying(false);
+    } else {
+      voiceAudioRef.current
+        .play()
+        .then(() => setVoiceIsPlaying(true))
+        .catch((err) => console.error("Playback error:", err));
+    }
+  };
+
+  const handleVoiceSpeedToggle = () => {
+    const speeds = [1, 1.5, 2];
+    const nextIndex = (speeds.indexOf(voiceSpeed) + 1) % speeds.length;
+    const nextSpeed = speeds[nextIndex];
+    setVoiceSpeed(nextSpeed);
+    if (voiceAudioRef.current) {
+      voiceAudioRef.current.playbackRate = nextSpeed;
+    }
   };
 
   // Helper for resilient JSON API requests with clear bilingual error messages
@@ -1059,21 +1317,32 @@ export default function PoliticalPage() {
       "video/quicktime",
       "video/3gpp",
       "video/x-msvideo",
-      "video/x-matroska"
+      "video/x-matroska",
+      "audio/webm",
+      "audio/ogg",
+      "audio/mpeg",
+      "audio/mp3",
+      "audio/wav",
+      "audio/x-m4a",
+      "audio/aac"
     ];
     const allowedExts = [
       ".pdf", ".jpg", ".jpeg", ".png", ".webp", ".doc", ".docx",
-      ".mp4", ".mov", ".webm", ".3gp", ".avi", ".mkv", ".m4v"
+      ".mp4", ".mov", ".webm", ".3gp", ".avi", ".mkv", ".m4v",
+      ".mp3", ".wav", ".m4a", ".aac", ".ogg"
     ];
     const ext = file.name ? file.name.substring(file.name.lastIndexOf(".")).toLowerCase() : "";
 
-    const isAllowed = allowedTypes.includes(file.type) || allowedExts.includes(ext) || (file.type && (file.type.startsWith("video/") || file.type.startsWith("image/")));
+    const isAllowed =
+      allowedTypes.includes(file.type) ||
+      allowedExts.includes(ext) ||
+      (file.type && (file.type.startsWith("video/") || file.type.startsWith("image/") || file.type.startsWith("audio/")));
     if (!isAllowed) {
       setErrorMessage(copy.invalidFileType);
       return;
     }
 
-    // Limit to 25MB for videos / images / documents
+    // Limit to 25MB for videos / images / documents / audio
     if (file.size > 25 * 1024 * 1024) {
       setErrorMessage(copy.fileTooLarge);
       return;
@@ -1086,7 +1355,8 @@ export default function PoliticalPage() {
         name: file.name,
         type: file.type || "application/octet-stream",
         size: file.size,
-        data: reader.result
+        data: reader.result,
+        isVoiceNote: isAudioAttachment(file.name, file.type)
       });
     };
     reader.onerror = () => {
@@ -1096,6 +1366,12 @@ export default function PoliticalPage() {
   };
 
   const handleRemoveFile = () => {
+    if (voiceAudioRef.current) {
+      voiceAudioRef.current.pause();
+    }
+    setVoiceIsPlaying(false);
+    setVoiceCurrentTime(0);
+    setVoiceTotalDuration(0);
     setAttachedFile(null);
   };
 
@@ -1117,11 +1393,29 @@ export default function PoliticalPage() {
       setErrorMessage(tamil ? "சரியான 10 இலக்க இந்திய கைபேசி எண்ணை உள்ளிடவும்." : "Please enter a valid 10-digit Indian mobile number.");
       return;
     }
-    if (!issue.trim() || issue.trim().length < 3) {
+
+    let currentIssue = issue.trim();
+    let currentDetails = details.trim();
+
+    // If citizen recorded a voice note or attached an audio file, allow empty text by auto-filling friendly defaults
+    if (attachedFile && isAudioAttachment(attachedFile.name, attachedFile.type)) {
+      if (!currentIssue || currentIssue.length < 3) {
+        currentIssue = tamil ? "குடிமக்கள் குரல் மனு (Voice Note)" : "Citizen Voice Grievance";
+        setIssue(currentIssue);
+      }
+      if (!currentDetails || currentDetails.length < 10) {
+        currentDetails = tamil
+          ? "குரல் பதிவில் முழு கோரிக்கையும் பதிவு செய்யப்பட்டுள்ளது (WhatsApp Voice Note Attached)."
+          : "Citizen grievance is recorded in the attached voice note.";
+        setDetails(currentDetails);
+      }
+    }
+
+    if (!currentIssue || currentIssue.length < 3) {
       setErrorMessage(tamil ? "மனு தலைப்பை உள்ளிடவும்." : "Please enter petition subject (min 3 characters).");
       return;
     }
-    if (!details.trim() || details.trim().length < 10) {
+    if (!currentDetails || currentDetails.length < 10) {
       setErrorMessage(tamil ? "பிரச்சினை குறித்த விவரங்களை விரிவாக உள்ளிடவும் (குறைந்தது 10 எழுத்துக்கள்)." : "Please describe details of the petition (min 10 characters).");
       return;
     }
@@ -1769,28 +2063,194 @@ export default function PoliticalPage() {
             placeholder={copy.detailsPlaceholder}
           />
 
-          {/* Supporting Document / Photo Upload */}
-          <div className="portal-upload-container">
-            <span className="portal-upload-label">
-              <Paperclip size={13} style={{ verticalAlign: "-2px", marginRight: 4 }} />
-              {copy.attachDocument}
-            </span>
+          {/* WhatsApp Voice Grievance & File Attachment Section */}
+          <div className="portal-voice-attachment-container">
+            {/* WhatsApp Voice Recording Box (When Idle) */}
+            {!attachedFile && !isRecording && (
+              <div className="portal-voice-record-card">
+                <div className="portal-voice-record-header">
+                  <div className="portal-voice-record-title">
+                    <Mic size={18} className="portal-wa-mic-icon" />
+                    <span>{copy.voiceRecordLabel}</span>
+                  </div>
+                  <span className="portal-voice-badge">{tamil ? "குரல் பதிவு" : "Voice Note"}</span>
+                </div>
+                <p className="portal-voice-record-hint">{copy.voiceRecordHint}</p>
 
-            {!attachedFile ? (
-              <label className="portal-upload-box" htmlFor="portal-file-input">
-                <input
-                  id="portal-file-input"
-                  type="file"
-                  className="portal-file-hidden"
-                  onChange={handleFileChange}
-                  accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.mp4,.mov,.webm,.3gp,.avi,.mkv,video/*,image/*"
+                {recordingError && (
+                  <div className="portal-voice-error-msg">
+                    <AlertTriangle size={14} style={{ marginRight: 6, flexShrink: 0 }} />
+                    <span>{recordingError}</span>
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  className="portal-voice-start-btn"
+                  onClick={startVoiceRecording}
+                >
+                  <span className="portal-voice-mic-circle">
+                    <Mic size={18} />
+                  </span>
+                  <span className="portal-voice-btn-text">{copy.voiceStartRecord}</span>
+                </button>
+              </div>
+            )}
+
+            {/* Active WhatsApp Recording Bar */}
+            {isRecording && (
+              <div className="portal-voice-recording-active">
+                <div className="portal-wa-rec-left">
+                  <span className="portal-wa-rec-pulse-dot" />
+                  <span className="portal-wa-rec-timer">{formatAudioTime(recordingSeconds)}</span>
+                </div>
+
+                <div className="portal-wa-live-soundwave">
+                  <span className="wa-bar" style={{ animationDelay: "0ms" }} />
+                  <span className="wa-bar" style={{ animationDelay: "150ms" }} />
+                  <span className="wa-bar" style={{ animationDelay: "300ms" }} />
+                  <span className="wa-bar" style={{ animationDelay: "450ms" }} />
+                  <span className="wa-bar" style={{ animationDelay: "200ms" }} />
+                  <span className="wa-bar" style={{ animationDelay: "350ms" }} />
+                  <span className="wa-bar" style={{ animationDelay: "100ms" }} />
+                  <span className="wa-bar" style={{ animationDelay: "250ms" }} />
+                </div>
+
+                <div className="portal-wa-rec-actions">
+                  <button
+                    type="button"
+                    className="portal-wa-cancel-btn"
+                    onClick={cancelVoiceRecording}
+                    title={copy.voiceCancel}
+                  >
+                    <Trash2 size={15} />
+                    <span>{copy.voiceCancel}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="portal-wa-stop-btn"
+                    onClick={stopVoiceRecording}
+                    title={copy.voiceDone}
+                  >
+                    <Square size={13} style={{ fill: "currentColor" }} />
+                    <span>{copy.voiceDone}</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* If Audio / Voice Note is attached: WhatsApp Voice Note Player Card */}
+            {attachedFile && isAudioAttachment(attachedFile.name, attachedFile.type) && (
+              <div className="portal-voice-player-card">
+                <audio
+                  ref={voiceAudioRef}
+                  src={attachedFile.data}
+                  preload="metadata"
+                  onTimeUpdate={() => {
+                    if (voiceAudioRef.current) {
+                      setVoiceCurrentTime(voiceAudioRef.current.currentTime);
+                    }
+                  }}
+                  onLoadedMetadata={() => {
+                    if (voiceAudioRef.current && voiceAudioRef.current.duration && !isNaN(voiceAudioRef.current.duration)) {
+                      setVoiceTotalDuration(voiceAudioRef.current.duration);
+                    } else if (attachedFile.duration) {
+                      setVoiceTotalDuration(attachedFile.duration);
+                    }
+                  }}
+                  onEnded={() => {
+                    setVoiceIsPlaying(false);
+                    setVoiceCurrentTime(0);
+                  }}
                 />
-                <UploadCloud size={24} className="portal-upload-icon" />
-                <span className="portal-upload-main-text">{copy.uploadClickText}</span>
-                <span className="portal-upload-sub-text">{copy.uploadFormats}</span>
-              </label>
-            ) : (
-              <div className="portal-upload-preview-wrapper">
+                <div className="portal-voice-card-top">
+                  <div className="portal-voice-tag-group">
+                    <span className="portal-voice-wa-tag">
+                      <Mic size={13} style={{ marginRight: 4 }} />
+                      {copy.voiceNoteAttached}
+                    </span>
+                    <span className="portal-voice-filename">{attachedFile.name}</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="portal-voice-discard-btn"
+                    onClick={handleRemoveFile}
+                    title={copy.voiceReRecord}
+                  >
+                    <Trash2 size={13} />
+                    <span>{copy.voiceReRecord}</span>
+                  </button>
+                </div>
+
+                <div className="portal-voice-player-body">
+                  <button
+                    type="button"
+                    className="portal-voice-play-pause-btn"
+                    onClick={toggleVoicePlayback}
+                    aria-label={voiceIsPlaying ? "Pause" : "Play"}
+                  >
+                    {voiceIsPlaying ? <Pause size={18} /> : <Play size={18} style={{ marginLeft: 2 }} />}
+                  </button>
+
+                  <div className="portal-voice-waveform-area">
+                    <div className="portal-wa-waveform">
+                      {WAVE_BARS.map((height, idx) => {
+                        const totalBars = WAVE_BARS.length;
+                        const barThreshold = (idx / totalBars) * 100;
+                        const currentPercent = (voiceTotalDuration > 0 ? (voiceCurrentTime / voiceTotalDuration) : 0) * 100;
+                        const isPlayed = currentPercent >= barThreshold;
+                        return (
+                          <span
+                            key={idx}
+                            className={`portal-wa-bar ${isPlayed ? "is-played" : ""}`}
+                            style={{ height: `${height}px` }}
+                          />
+                        );
+                      })}
+                    </div>
+                    <div className="portal-voice-time-row">
+                      <span>{formatAudioTime(voiceCurrentTime)}</span>
+                      <span>{formatAudioTime(voiceTotalDuration || attachedFile.duration || 0)}</span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="portal-voice-speed-pill"
+                    onClick={handleVoiceSpeedToggle}
+                    title={copy.voicePlaybackSpeed}
+                  >
+                    {voiceSpeed}x
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Standard File Upload Container (Shows if not an audio note, or as alternative) */}
+            {!attachedFile && !isRecording && (
+              <div className="portal-upload-container" style={{ marginTop: 14 }}>
+                <span className="portal-upload-label">
+                  <Paperclip size={13} style={{ verticalAlign: "-2px", marginRight: 4 }} />
+                  {copy.attachDocument}
+                </span>
+                <label className="portal-upload-box" htmlFor="portal-file-input">
+                  <input
+                    id="portal-file-input"
+                    type="file"
+                    className="portal-file-hidden"
+                    onChange={handleFileChange}
+                    accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.mp4,.mov,.webm,.3gp,.avi,.mkv,.mp3,.wav,.m4a,.aac,.ogg,video/*,image/*,audio/*"
+                  />
+                  <UploadCloud size={22} className="portal-upload-icon" />
+                  <span className="portal-upload-main-text">{copy.uploadClickText}</span>
+                  <span className="portal-upload-sub-text">{copy.uploadFormats}</span>
+                </label>
+              </div>
+            )}
+
+            {/* Non-Voice File Preview (if attachedFile is not audio) */}
+            {attachedFile && !isAudioAttachment(attachedFile.name, attachedFile.type) && (
+              <div className="portal-upload-preview-wrapper" style={{ marginTop: 14 }}>
                 <div className="portal-upload-preview">
                   <div className="portal-preview-info">
                     {isVideoAttachment(attachedFile.name, attachedFile.type) ? (
@@ -1831,7 +2291,11 @@ export default function PoliticalPage() {
             )}
           </div>
 
-          <button className="portal-submit" type="submit" disabled={loading || !email.trim() || !issue.trim() || !details.trim()}>
+          <button
+            className="portal-submit"
+            type="submit"
+            disabled={loading || !email.trim() || (!attachedFile && (!issue.trim() || !details.trim()))}
+          >
             {loading ? <><span className="portal-spinner" /> {copy.sendingOtp}</> : <><Mail size={16} /> {copy.sendOtp} <ArrowRight size={16} /></>}
           </button>
           <small className="portal-preview-note">{copy.gmailSmtpNote}</small>
@@ -1844,7 +2308,9 @@ export default function PoliticalPage() {
 
           {attachedFile && (
             <div className="portal-attached-tag">
-              {isVideoAttachment(attachedFile.name, attachedFile.type) ? (
+              {isAudioAttachment(attachedFile.name, attachedFile.type) ? (
+                <Mic size={13} style={{ color: "#00a884", flexShrink: 0 }} />
+              ) : isVideoAttachment(attachedFile.name, attachedFile.type) ? (
                 <Video size={13} style={{ color: "#78221e", flexShrink: 0 }} />
               ) : (
                 <Paperclip size={13} style={{ flexShrink: 0 }} />
@@ -2069,7 +2535,9 @@ export default function PoliticalPage() {
                     <label>{copy.attachDocument}</label>
                     <div className="portal-attached-download-card">
                       <div className="portal-attached-info">
-                        {isVideoAttachment(petitionResult.attachmentName, petitionResult.attachmentType) ? (
+                        {isAudioAttachment(petitionResult.attachmentName, petitionResult.attachmentType) ? (
+                          <Mic size={16} className="portal-attached-icon portal-icon-audio" />
+                        ) : isVideoAttachment(petitionResult.attachmentName, petitionResult.attachmentType) ? (
                           <Video size={16} className="portal-attached-icon portal-icon-video" />
                         ) : (
                           <FileText size={15} className="portal-attached-icon" />
@@ -2091,6 +2559,23 @@ export default function PoliticalPage() {
                         </a>
                       )}
                     </div>
+
+                    {isAudioAttachment(petitionResult.attachmentName, petitionResult.attachmentType) && petitionResult.attachmentData && (
+                      <div className="portal-voice-tracking-card" style={{ marginTop: 8 }}>
+                        <div className="portal-voice-tracking-header">
+                          <Mic size={14} style={{ marginRight: 5, color: "#00a884" }} />
+                          <span>{tamil ? "வாட்ஸ்அப் குரல் மனு (WhatsApp Voice Note)" : "Citizen WhatsApp Voice Note"}</span>
+                        </div>
+                        <audio
+                          controls
+                          src={petitionResult.attachmentData}
+                          className="portal-voice-tracking-player"
+                          preload="metadata"
+                          style={{ width: "100%", marginTop: 6 }}
+                        />
+                      </div>
+                    )}
+
                     {isVideoAttachment(petitionResult.attachmentName, petitionResult.attachmentType) && petitionResult.attachmentData && (
                       <div className="portal-video-container" style={{ marginTop: 8 }}>
                         <video

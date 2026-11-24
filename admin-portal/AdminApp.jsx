@@ -26,7 +26,9 @@ import {
   Building2,
   BarChart3,
   Printer,
-  Globe
+  Globe,
+  Mic,
+  Video
 } from "lucide-react";
 
 const DEPARTMENTS = [
@@ -40,6 +42,21 @@ const DEPARTMENTS = [
   { key: "Education & Youth Welfare", ta: "கல்வி & இளைஞர் நலம்", en: "Education & Youth Welfare" },
   { key: "Others", ta: "மற்றவை (Others)", en: "Others" }
 ];
+
+const isAudioAttachment = (filename, mimeType) => {
+  if (mimeType && mimeType.startsWith("audio/")) return true;
+  if (filename && (filename.toLowerCase().includes("voice_petition") || filename.toLowerCase().includes("voice_note"))) return true;
+  if (!filename) return false;
+  return /\.(ogg|mp3|wav|m4a|aac|opus|flac)$/i.test(filename) || (/\.webm$/i.test(filename) && mimeType && mimeType.startsWith("audio/"));
+};
+
+const isVideoAttachment = (filename, mimeType) => {
+  if (mimeType && mimeType.startsWith("video/")) return true;
+  if (mimeType && mimeType.startsWith("audio/")) return false;
+  if (filename && (filename.toLowerCase().includes("voice_petition") || filename.toLowerCase().includes("voice_note"))) return false;
+  if (!filename) return false;
+  return /\.(mp4|mov|3gp|avi|mkv|m4v)$/i.test(filename) || (/\.webm$/i.test(filename) && (!mimeType || mimeType.startsWith("video/")));
+};
 
 export default function AdminApp() {
   // Language state (Tamil / English)
@@ -836,9 +853,26 @@ export default function AdminApp() {
                         {p.email && <span>✉️ {p.email}</span>}
                       </span>
                       {p.hasAttachment && (
-                        <span className="admin-card-attachment-tag" title={p.attachmentName || "Attachment"}>
-                          <Paperclip size={12} style={{ marginRight: 2 }} />
-                          {tamil ? "ஆவணம்" : "Doc"}
+                        <span
+                          className={isAudioAttachment(p.attachmentName) ? "admin-card-attachment-tag admin-card-voice-tag" : "admin-card-attachment-tag"}
+                          title={p.attachmentName || "Attachment"}
+                        >
+                          {isAudioAttachment(p.attachmentName) ? (
+                            <>
+                              <Mic size={12} style={{ marginRight: 2 }} />
+                              {tamil ? "குரல் மனு" : "Voice Note"}
+                            </>
+                          ) : isVideoAttachment(p.attachmentName) ? (
+                            <>
+                              <Video size={12} style={{ marginRight: 2 }} />
+                              {tamil ? "வீடியோ" : "Video"}
+                            </>
+                          ) : (
+                            <>
+                              <Paperclip size={12} style={{ marginRight: 2 }} />
+                              {tamil ? "ஆவணம்" : "Doc"}
+                            </>
+                          )}
                         </span>
                       )}
                     </div>
@@ -957,6 +991,51 @@ export default function AdminApp() {
                           <a
                             href={attachmentData.data}
                             download={attachmentData.name || `Petition_${selectedPetition.referenceNo}_Attachment.jpg`}
+                            className="portal-download-btn"
+                          >
+                            <Download size={13} style={{ marginRight: 4, verticalAlign: "-2px" }} />
+                            {tamil ? "பதிவிறக்கம்" : "Download"}
+                          </a>
+                        </div>
+                      </div>
+                    ) : isAudioAttachment(attachmentData.name, attachmentData.type) ? (
+                      <div className="admin-att-audio-box">
+                        <div className="admin-att-audio-header">
+                          <div className="admin-att-audio-badge">
+                            <Mic size={15} style={{ marginRight: 5 }} />
+                            <span>{tamil ? "வாட்ஸ்அப் குரல் மனு (WhatsApp Voice Note)" : "Citizen WhatsApp Voice Note"}</span>
+                          </div>
+                          <span className="admin-att-audio-name">{attachmentData.name}</span>
+                        </div>
+                        <audio
+                          controls
+                          src={attachmentData.data}
+                          className="admin-att-audio-player"
+                          style={{ width: "100%", marginTop: 10, borderRadius: 8 }}
+                        />
+                        <div className="admin-att-actions" style={{ marginTop: 10 }}>
+                          <a
+                            href={attachmentData.data}
+                            download={attachmentData.name || `Petition_${selectedPetition.referenceNo}_Voice.webm`}
+                            className="portal-download-btn"
+                          >
+                            <Download size={13} style={{ marginRight: 4, verticalAlign: "-2px" }} />
+                            {tamil ? "பதிவிறக்கம்" : "Download"}
+                          </a>
+                        </div>
+                      </div>
+                    ) : isVideoAttachment(attachmentData.name, attachmentData.type) ? (
+                      <div className="admin-att-video-box">
+                        <video
+                          controls
+                          src={attachmentData.data}
+                          style={{ width: "100%", maxHeight: 320, borderRadius: 8, background: "#000" }}
+                        />
+                        <div className="admin-att-actions" style={{ marginTop: 10 }}>
+                          <span>{attachmentData.name}</span>
+                          <a
+                            href={attachmentData.data}
+                            download={attachmentData.name || `Petition_${selectedPetition.referenceNo}_Video.mp4`}
                             className="portal-download-btn"
                           >
                             <Download size={13} style={{ marginRight: 4, verticalAlign: "-2px" }} />
