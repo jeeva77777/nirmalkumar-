@@ -926,10 +926,10 @@ app.get('/api/admin/petitions', requireAdminAuth, async (req, res) => {
         p.admin_notes,
         p.attachment_name,
         p.attachment_type,
-        CASE WHEN p.attachment_data IS NOT NULL AND LENGTH(p.attachment_data) > 0 THEN TRUE ELSE FALSE END AS has_attachment,
+        CASE WHEN (p.attachment_data IS NOT NULL AND LENGTH(p.attachment_data) > 0) OR (p.attachment_name IS NOT NULL AND LENGTH(p.attachment_name) > 0) THEN TRUE ELSE FALSE END AS has_attachment,
         p.voice_attachment_name,
         p.voice_attachment_type,
-        CASE WHEN p.voice_attachment_data IS NOT NULL AND LENGTH(p.voice_attachment_data) > 0 THEN TRUE ELSE FALSE END AS has_voice_attachment,
+        CASE WHEN (p.voice_attachment_data IS NOT NULL AND LENGTH(p.voice_attachment_data) > 0) OR (p.voice_attachment_name IS NOT NULL AND LENGTH(p.voice_attachment_name) > 0) THEN TRUE ELSE FALSE END AS has_voice_attachment,
         p.created_at,
         p.updated_at,
         COALESCE(c.name, 'பொதுமக்கள்') AS petitioner_name,
@@ -976,9 +976,9 @@ app.get('/api/admin/petitions', requireAdminAuth, async (req, res) => {
         department: r.department || 'General Administration',
         status: r.status,
         adminNotes: r.admin_notes,
-        hasAttachment: !!(r.has_attachment || r.has_voice_attachment),
-        hasDocAttachment: !!r.has_attachment,
-        hasVoiceAttachment: !!r.has_voice_attachment,
+        hasAttachment: !!(r.has_attachment || r.has_voice_attachment || r.attachment_name || r.voice_attachment_name),
+        hasDocAttachment: !!(r.has_attachment || r.attachment_name),
+        hasVoiceAttachment: !!(r.has_voice_attachment || r.voice_attachment_name),
         attachmentName: r.attachment_name,
         attachmentType: r.attachment_type,
         voiceAttachmentName: r.voice_attachment_name,
@@ -1016,10 +1016,10 @@ app.get('/api/admin/petitions/:id', requireAdminAuth, async (req, res) => {
         p.admin_notes,
         p.attachment_name,
         p.attachment_type,
-        CASE WHEN p.attachment_data IS NOT NULL AND LENGTH(p.attachment_data) > 0 THEN TRUE ELSE FALSE END AS has_attachment,
+        CASE WHEN (p.attachment_data IS NOT NULL AND LENGTH(p.attachment_data) > 0) OR (p.attachment_name IS NOT NULL AND LENGTH(p.attachment_name) > 0) THEN TRUE ELSE FALSE END AS has_attachment,
         p.voice_attachment_name,
         p.voice_attachment_type,
-        CASE WHEN p.voice_attachment_data IS NOT NULL AND LENGTH(p.voice_attachment_data) > 0 THEN TRUE ELSE FALSE END AS has_voice_attachment,
+        CASE WHEN (p.voice_attachment_data IS NOT NULL AND LENGTH(p.voice_attachment_data) > 0) OR (p.voice_attachment_name IS NOT NULL AND LENGTH(p.voice_attachment_name) > 0) THEN TRUE ELSE FALSE END AS has_voice_attachment,
         p.created_at,
         p.updated_at,
         COALESCE(c.name, 'பொதுமக்கள்') AS petitioner_name,
@@ -1073,20 +1073,43 @@ app.get('/api/admin/petitions/:id/attachment', requireAdminAuth, async (req, res
       [petitionId]
     );
 
-    if (rows.length === 0 || (!rows[0].attachment_data && !rows[0].voice_attachment_data)) {
+    if (rows.length === 0 || (!rows[0].attachment_data && !rows[0].voice_attachment_data && !rows[0].attachment_name && !rows[0].voice_attachment_name)) {
       return res.status(404).json({ success: false, message: 'இணைப்பு ஆவணம் எதுவும் இல்லை.' });
     }
 
-    return res.json({
+    const attRow = rows[0];
+    const payload = {
       success: true,
-      referenceNo: rows[0].reference_no,
-      attachmentName: rows[0].attachment_name,
-      attachmentType: rows[0].attachment_type,
-      attachmentData: rows[0].attachment_data,
-      voiceAttachmentName: rows[0].voice_attachment_name,
-      voiceAttachmentType: rows[0].voice_attachment_type,
-      voiceAttachmentData: rows[0].voice_attachment_data
-    });
+      referenceNo: attRow.reference_no,
+      name: attRow.attachment_name,
+      type: attRow.attachment_type,
+      data: attRow.attachment_data,
+      attachmentName: attRow.attachment_name,
+      attachmentType: attRow.attachment_type,
+      attachmentData: attRow.attachment_data,
+      voiceName: attRow.voice_attachment_name,
+      voiceType: attRow.voice_attachment_type,
+      voiceData: attRow.voice_attachment_data,
+      voiceAttachmentName: attRow.voice_attachment_name,
+      voiceAttachmentType: attRow.voice_attachment_type,
+      voiceAttachmentData: attRow.voice_attachment_data,
+      attachment: {
+        name: attRow.attachment_name,
+        type: attRow.attachment_type,
+        data: attRow.attachment_data,
+        attachmentName: attRow.attachment_name,
+        attachmentType: attRow.attachment_type,
+        attachmentData: attRow.attachment_data,
+        voiceName: attRow.voice_attachment_name,
+        voiceType: attRow.voice_attachment_type,
+        voiceData: attRow.voice_attachment_data,
+        voiceAttachmentName: attRow.voice_attachment_name,
+        voiceAttachmentType: attRow.voice_attachment_type,
+        voiceAttachmentData: attRow.voice_attachment_data
+      }
+    };
+
+    return res.json(payload);
   } catch (error) {
     console.error('[Admin Attachment Error]:', error.message);
     return res.status(500).json({ success: false, message: error.message });

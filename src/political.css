@@ -6591,6 +6591,31 @@ main[lang="ta"] .portal-secondary {
   text-decoration: none;
 }
 
+.mla-public-notice {
+  margin-top: 22px;
+  padding: 12px 16px;
+  background: rgba(238, 200, 75, 0.12);
+  border: 1px solid rgba(238, 200, 75, 0.45);
+  border-left: 4px solid var(--gold-400);
+  border-radius: 10px;
+  max-width: 480px;
+}
+
+.mla-public-notice-title {
+  display: block;
+  color: var(--gold-300);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.mla-public-notice-text {
+  margin: 0;
+  color: #faf7f2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
 /* Right Column: Map Container */
 .mla-map-wrapper {
   position: relative;

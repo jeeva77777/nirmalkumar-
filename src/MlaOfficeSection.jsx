@@ -21,9 +21,9 @@ const MLA_OFFICE = {
   fullTitleTa: "சி.டி.ஆர். நிர்மல் குமார் எம்.எல்.ஏ அலுவலகம் & மக்கள் மையம்",
   addressEn: "No. 45, Tirunagar Main Rd, (Near 2nd Bus Stop), Thiruparankundram, Madurai, Tamil Nadu 625006",
   addressTa: "எண். 45, திருநகர் பிரதான சாலை (2வது பேருந்து நிறுத்தம் அருகில்), திருப்பரங்குன்றம், மதுரை, தமிழ்நாடு 625006",
-  email: "mlathiruparankundram@ctrnirmalkumar.com",
-  phone: "94444 88888",
-  phoneDisplay: "94444 88888",
+  email: "tpkmlactr@gmail.com",
+  phone: "80156 64603",
+  phoneDisplay: "80156 64603",
   phoneBadge: "24/7",
   lat: 9.8765,
   lng: 78.0675
@@ -265,6 +265,18 @@ export default function MlaOfficeSection({ tamil = true }) {
                 )}
               </button>
             </div>
+          </div>
+
+          {/* Public Notice from Office Board */}
+          <div className="mla-public-notice" role="note">
+            <strong className="mla-public-notice-title">
+              {tamil ? "📢 பொது மக்கள் கவனத்திற்கு" : "📢 Attention Public"}
+            </strong>
+            <p className="mla-public-notice-text">
+              {tamil
+                ? "தாங்கள் அளிக்கும் மனுவில் தங்களின் பெயர், தொலைபேசி எண் மற்றும் முகவரியை குறிப்பிடவும்."
+                : "Please mention your Name, Phone Number, and Address in the petition you submit."}
+            </p>
           </div>
         </div>
 

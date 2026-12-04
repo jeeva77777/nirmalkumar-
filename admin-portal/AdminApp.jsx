@@ -45,17 +45,17 @@ const DEPARTMENTS = [
 
 const isAudioAttachment = (filename, mimeType) => {
   if (mimeType && mimeType.startsWith("audio/")) return true;
-  if (filename && (filename.toLowerCase().includes("voice_petition") || filename.toLowerCase().includes("voice_note"))) return true;
+  if (filename && (filename.toLowerCase().includes("voice") || filename.toLowerCase().includes("audio"))) return true;
   if (!filename) return false;
-  return /\.(ogg|mp3|wav|m4a|aac|opus|flac)$/i.test(filename) || (/\.webm$/i.test(filename) && mimeType && mimeType.startsWith("audio/"));
+  return /\.(ogg|mp3|wav|m4a|aac|opus|flac|weba)$/i.test(filename) || (/\.webm$/i.test(filename) && (!mimeType || mimeType.startsWith("audio/")));
 };
 
 const isVideoAttachment = (filename, mimeType) => {
   if (mimeType && mimeType.startsWith("video/")) return true;
   if (mimeType && mimeType.startsWith("audio/")) return false;
-  if (filename && (filename.toLowerCase().includes("voice_petition") || filename.toLowerCase().includes("voice_note"))) return false;
+  if (filename && (filename.toLowerCase().includes("voice") || filename.toLowerCase().includes("audio"))) return false;
   if (!filename) return false;
-  return /\.(mp4|mov|3gp|avi|mkv|m4v)$/i.test(filename) || (/\.webm$/i.test(filename) && (!mimeType || mimeType.startsWith("video/")));
+  return /\.(mp4|mov|3gp|avi|mkv|m4v)$/i.test(filename) || (/\.webm$/i.test(filename) && mimeType?.startsWith("video/"));
 };
 
 export default function AdminApp() {
@@ -267,21 +267,41 @@ export default function AdminApp() {
     }
 
     // Fetch attachment
-    if (p.hasAttachment) {
+    if (p.hasAttachment || p.hasVoiceAttachment || p.hasDocAttachment || p.attachmentName || p.voiceAttachmentName) {
       setAttachmentLoading(true);
       try {
         const res = await fetch(`/api/admin/petitions/${p.id}/attachment`, {
           headers: { Authorization: `Bearer ${activeToken}` }
         });
         const data = await res.json();
-        if (res.ok && data.success && data.attachment) {
-          setAttachmentData(data.attachment);
+        if (res.ok && data.success) {
+          const raw = data.attachment || data;
+          setAttachmentData({
+            name: raw.name || raw.attachmentName || "",
+            type: raw.type || raw.attachmentType || "",
+            data: raw.data || raw.attachmentData || "",
+            voiceName: raw.voiceName || raw.voiceAttachmentName || "",
+            voiceType: raw.voiceType || raw.voiceAttachmentType || "audio/webm",
+            voiceData: raw.voiceData || raw.voiceAttachmentData || "",
+            attachmentName: raw.attachmentName || raw.name || "",
+            attachmentType: raw.attachmentType || raw.type || "",
+            attachmentData: raw.attachmentData || raw.data || "",
+            voiceAttachmentName: raw.voiceAttachmentName || raw.voiceName || "",
+            voiceAttachmentType: raw.voiceAttachmentType || raw.voiceType || "audio/webm",
+            voiceAttachmentData: raw.voiceAttachmentData || raw.voiceData || ""
+          });
+        } else {
+          setAttachmentData(null);
         }
       } catch (err) {
         console.error("Failed to load attachment:", err);
+        setAttachmentData(null);
       } finally {
         setAttachmentLoading(false);
       }
+    } else {
+      setAttachmentData(null);
+      setAttachmentLoading(false);
     }
   };
 
@@ -853,13 +873,13 @@ export default function AdminApp() {
                         {p.email && <span>✉️ {p.email}</span>}
                       </span>
                       <div style={{ display: "inline-flex", gap: 5, flexWrap: "wrap", alignItems: "center" }}>
-                        {(p.hasVoiceAttachment || isAudioAttachment(p.attachmentName)) && (
+                        {(p.hasVoiceAttachment || isAudioAttachment(p.attachmentName) || isAudioAttachment(p.voiceAttachmentName) || p.voiceAttachmentName) && (
                           <span className="admin-card-attachment-tag admin-card-voice-tag" title={p.voiceAttachmentName || "Voice Note"}>
                             <Mic size={12} style={{ marginRight: 2 }} />
                             {tamil ? "குரல் பதிவு" : "Voice Note"}
                           </span>
                         )}
-                        {(p.hasDocAttachment || (p.hasAttachment && !isAudioAttachment(p.attachmentName))) && (
+                        {(p.hasDocAttachment || (p.hasAttachment && !isAudioAttachment(p.attachmentName)) || (p.attachmentName && !isAudioAttachment(p.attachmentName))) && (
                           <span className="admin-card-attachment-tag" title={p.attachmentName || "Attachment"}>
                             {isVideoAttachment(p.attachmentName) ? (
                               <Video size={12} style={{ marginRight: 2 }} />
@@ -970,28 +990,28 @@ export default function AdminApp() {
                     <span className="portal-spinner" />
                     <span>{tamil ? "இணைப்பு ஆவணம் பதிவிறக்கப்படுகிறது..." : "Loading attachment..."}</span>
                   </div>
-                ) : attachmentData ? (
+                ) : attachmentData && (attachmentData.data || attachmentData.voiceAttachmentData || attachmentData.voiceData) ? (
                   <div className="admin-attachment-preview" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                     {/* 1. Recorded WhatsApp Voice Note (if present) */}
-                    {(attachmentData.voiceAttachmentData || (isAudioAttachment(attachmentData.name, attachmentData.type) && attachmentData.data)) && (
+                    {(attachmentData.voiceAttachmentData || attachmentData.voiceData || (isAudioAttachment(attachmentData.name, attachmentData.type) && attachmentData.data)) && (
                       <div className="admin-att-audio-box">
                         <div className="admin-att-audio-header">
                           <div className="admin-att-audio-badge">
                             <Mic size={15} style={{ marginRight: 5 }} />
                             <span>{tamil ? "வாட்ஸ்அப் குரல் மனு (WhatsApp Voice Note)" : "Citizen WhatsApp Voice Note"}</span>
                           </div>
-                          <span className="admin-att-audio-name">{attachmentData.voiceAttachmentName || attachmentData.name}</span>
+                          <span className="admin-att-audio-name">{attachmentData.voiceAttachmentName || attachmentData.voiceName || (isAudioAttachment(attachmentData.name) ? attachmentData.name : "Voice Note")}</span>
                         </div>
                         <audio
                           controls
-                          src={attachmentData.voiceAttachmentData || attachmentData.data}
+                          src={attachmentData.voiceAttachmentData || attachmentData.voiceData || attachmentData.data}
                           className="admin-att-audio-player"
                           style={{ width: "100%", marginTop: 10, borderRadius: 8 }}
                         />
                         <div className="admin-att-actions" style={{ marginTop: 10 }}>
                           <a
-                            href={attachmentData.voiceAttachmentData || attachmentData.data}
-                            download={attachmentData.voiceAttachmentName || (isAudioAttachment(attachmentData.name) ? attachmentData.name : `Voice_${selectedPetition.referenceNo}.webm`)}
+                            href={attachmentData.voiceAttachmentData || attachmentData.voiceData || attachmentData.data}
+                            download={attachmentData.voiceAttachmentName || attachmentData.voiceName || (isAudioAttachment(attachmentData.name) ? attachmentData.name : `Voice_${selectedPetition.referenceNo}.webm`)}
                             className="portal-download-btn portal-download-voice-btn"
                           >
                             <Download size={13} style={{ marginRight: 4, verticalAlign: "-2px" }} />
@@ -1002,12 +1022,12 @@ export default function AdminApp() {
                     )}
 
                     {/* 2. Uploaded Document / Photo / Video (if present) */}
-                    {attachmentData.data && (!isAudioAttachment(attachmentData.name, attachmentData.type) || attachmentData.voiceAttachmentData) && (
-                      attachmentData.type?.startsWith("image/") || /\.(jpg|jpeg|png|webp)$/i.test(attachmentData.name || "") ? (
+                    {attachmentData.data && (!isAudioAttachment(attachmentData.name, attachmentData.type) || attachmentData.voiceAttachmentData || attachmentData.voiceData) && (
+                      attachmentData.type?.startsWith("image/") || /\.(jpg|jpeg|png|webp|gif|bmp|svg)$/i.test(attachmentData.name || "") ? (
                         <div className="admin-att-image-box">
                           <img
                             src={attachmentData.data}
-                            alt={attachmentData.name}
+                            alt={attachmentData.name || "Uploaded Attachment"}
                             className="admin-att-img"
                             onClick={() => setActivePhoto(attachmentData.data)}
                             title={tamil ? "பெரிதாக்க கிளிக் செய்க" : "Click to view full size"}
@@ -1047,7 +1067,7 @@ export default function AdminApp() {
                         <div className="admin-att-file-box">
                           <FileText size={32} className="admin-file-icon" />
                           <div className="admin-file-info">
-                            <strong>{attachmentData.name}</strong>
+                            <strong>{attachmentData.name || "Document"}</strong>
                             <small>{attachmentData.type || "Document"}</small>
                           </div>
                           <a
@@ -1062,9 +1082,10 @@ export default function AdminApp() {
                       )
                     )}
                   </div>
-                ) : selectedPetition.hasAttachment ? (
+                ) : selectedPetition.hasAttachment || selectedPetition.hasVoiceAttachment || selectedPetition.attachmentName || selectedPetition.voiceAttachmentName ? (
                   <div className="admin-attachment-hint">
-                    <span>{selectedPetition.attachmentName || (tamil ? "ஆவணம் இணைக்கப்பட்டுள்ளது" : "Attachment available")}</span>
+                    <Paperclip size={14} style={{ marginRight: 6 }} />
+                    <span>{selectedPetition.attachmentName || selectedPetition.voiceAttachmentName || (tamil ? "ஆவணம் இணைக்கப்பட்டுள்ளது" : "Attachment available")}</span>
                   </div>
                 ) : (
                   <div className="inspector-no-attachment">
