@@ -72,6 +72,28 @@ const WAVE_BARS = [12, 18, 28, 14, 22, 32, 18, 24, 38, 20, 26, 16, 30, 22, 14, 2
 const media = "https://ctrnirmalkumar.com/wp-content/uploads/2026/";
 const stories = [
   {
+    id: "tcoa-silver-jubilee-chennai",
+    date: "02 DEC 2026",
+    dateTamil: "02 டிசம்பர் 2026",
+    category: "SILVER JUBILEE CONFERENCE · CHENNAI",
+    categoryTamil: "வெள்ளி விழா மாநாடு · சென்னை",
+    title: "Chennai: Minister CTR Nirmal Kumar Addresses & Greets Tamil Nadu Cable TV Operators Association (TCOA) 25th Silver Jubilee Conference",
+    tamil: "சென்னை: தமிழக கேபிள் டிவி ஆபரேட்டர்கள் பொதுநலச் சங்கத்தின் (TCOA) 25-ஆம் ஆண்டு வெள்ளி விழா மாநாட்டில் பங்கேற்பு — CTR. நிர்மல் குமார்",
+    summary: "Attended the 25th Silver Jubilee Conference of the Tamil Nadu Cable TV Operators Welfare Association (TCOA) held at Nehru Indoor Stadium, Chennai (02.12.2026). Met and extended warm congratulations and best wishes to TCOA Founder Thiru. Sakilan, State President Thiru. Suba Vellaichamy, State General Secretary Thiru. Radhakrishnan, State Treasurer Thiru. Vishnuvardhan, and cable TV operators gathered from across Tamil Nadu.",
+    summaryTamil: "02.12.2026 அன்று சென்னை நேரு உள்விளையாட்டு அரங்கில் நடைபெற்ற தமிழக கேபிள் டிவி ஆபரேட்டர்கள் பொதுநலச் சங்கத்தின் (TCOA) 25-ஆம் ஆண்டு வெள்ளி விழா மாநாட்டில் கலந்துகொண்டு, சங்கத்தின் நிறுவனர் திரு. சகிலன் அவர்கள், மாநிலத் தலைவர் திரு. சுபா வெள்ளைச்சாமி அவர்கள், மாநிலப் பொதுச்செயலாளர் திரு. ராதாகிருஷ்ணன் அவர்கள், மாநிலப் பொருளாளர் திரு. விஷ்ணுவர்தன் அவர்கள் மற்றும் தமிழ்நாடு முழுவதிலுமிருந்து வருகை தந்த கேபிள் டிவி ஆபரேட்டர்களைச் சந்தித்து பாராட்டுகளையும் வாழ்த்துகளையும் தெரிவித்தார்.",
+    image: "/tcoa-silver-jubilee-2.jpg",
+    photos: [
+      "/tcoa-silver-jubilee-2.jpg",
+      "/tcoa-silver-jubilee-1.jpg",
+      "/tcoa-silver-jubilee-3.jpg"
+    ],
+    videoUrl: "/tcoa-silver-jubilee.mp4",
+    alt: "CTR Nirmal Kumar addressing the TCOA 25th Silver Jubilee Conference at Nehru Indoor Stadium, Chennai",
+    altTamil: "சென்னை நேரு உள்விளையாட்டு அரங்கில் நடைபெற்ற TCOA 25-ஆம் ஆண்டு வெள்ளி விழா மாநாட்டில் உரையாற்றும் CTR. நிர்மல் குமார்",
+    caption: "TCOA SILVER JUBILEE · CHENNAI",
+    captionTamil: "TCOA வெள்ளி விழா மாநாடு · சென்னை"
+  },
+  {
     id: "megamalai-field-inspection",
     date: "20 NOV 2026",
     dateTamil: "20 நவம்பர் 2026",
@@ -96,22 +118,6 @@ const stories = [
     altTamil: "தேனி வருசநாடு மற்றும் மேகமலை மலைக்கிராமங்களில் கள ஆய்வு மேற்கொள்ளும் அமைச்சர் CTR. நிர்மல் குமார்",
     caption: "VARUSANADU & MEGAMALAI · THENI",
     captionTamil: "வருசநாடு & மேகமலை கள ஆய்வு · தேனி"
-  },
-  {
-    date: "03 JUL 2026",
-    dateTamil: "03 ஜூலை 2026",
-    category: "COMMUNITY & JUSTICE · MADURAI",
-    categoryTamil: "மக்கள் நீதி & சமூக நலம் · மதுரை",
-    title: "Madurai: 21-Year Temple Pathway Encroachment Cleared — Minister CTR Nirmal Kumar Fulfills Promise",
-    tamil: "மதுரை: 21 ஆண்டு கோயில் பாதை ஆக்கிரமிப்பு அகற்றம்.. அமைச்சர் நிர்மல் குமார் வாக்குறுதி நிறைவேற்றம் !",
-    summary: "Minister CTR Nirmal Kumar resolved a 21-year-old dispute by recovering and opening the temple pathway after clearing long-pending encroachments. Village residents accorded an emotional reception and honored the Minister for delivering on his commitment.",
-    summaryTamil: "21 வருட பிரச்னைக்கு தீர்வு கண்ட அமைச்சர் சிடிஆர் நிர்மல் குமார் — பிரச்னைக்குரிய பாதையை மீட்டு கொடுத்த மாண்புமிகு அமைச்சருக்கு கிராம மக்கள் உணர்ச்சி பொங்க உற்சாக வரவேற்பு அளித்து மரியாதை செலுத்தினர்.",
-    image: "/madurai-temple-pathway-clean.jpg",
-    videoUrl: "/madurai-temple-pathway.mp4",
-    alt: "CTR Nirmal Kumar with villagers celebrating the 21-year temple pathway resolution in Madurai",
-    altTamil: "மதுரையில் 21 ஆண்டு கோயில் பாதை பிரச்னைக்கு தீர்வு கண்டு மக்களுடன் இருக்கும் அமைச்சர் CTR. நிர்மல் குமார்",
-    caption: "TEMPLE PATHWAY RESTORATION · MADURAI",
-    captionTamil: "கோயில் பாதை மீட்பு · மதுரை"
   },
   {
     date: "31 OCT 2026",
@@ -219,12 +225,86 @@ const stories = [
     caption: "WINDERGY INDIA · CHENNAI",
     captionTamil: "விண்டர்ஜி இந்தியா · சென்னை"
   },
-  { date: "26 SEP 2026", dateTamil: "26 செப்டம்பர் 2026", category: "LAW & EDUCATION", categoryTamil: "சட்டம் மற்றும் கல்வி", title: "CTR Nirmal Kumar awards degrees at Government Law College Madurai", tamil: "மதுரை அரசு சட்டக் கல்லூரி 2ஆம் ஆண்டு பட்டமளிப்பு விழாவில் மாணவர்களுக்கு பட்டம் வழங்கிய CTR. நிர்மல் குமார்", summary: "At the second graduation ceremony of Government Law College, Madurai, held at Tamukkam Ground Convention Hall, CTR Nirmal Kumar presented degrees to graduates. Justices A.D. Jagadish Chandra, C. Saravanan and B. Murugesan also attended.", summaryTamil: "26.09.2026 அன்று மதுரை தமுக்கம் மைதானம் Convention Hall-ல் நடைபெற்ற அரசு சட்டக் கல்லூரியின் 2ஆம் ஆண்டு பட்டமளிப்பு விழாவில் கலந்து கொண்டு, பட்டம் பெற்ற மாணவ, மாணவியர்களுக்கு CTR. நிர்மல் குமார் பட்டங்களை வழங்கி வாழ்த்தினார். மாண்புமிகு நீதியரசர்கள் A.D. ஜெகதீஷ் சந்திரா, C. சரவணன், B. முருகேசன் உள்ளிட்ட சட்டத்துறை விருந்தினர்களும் பங்கேற்றனர்.", image: "/law-college-graduation.png", alt: "Graduates and guests at the Government Law College Madurai graduation ceremony", altTamil: "மதுரை அரசு சட்டக் கல்லூரி பட்டமளிப்பு விழாவில் பங்கேற்ற மாணவர்கள் மற்றும் விருந்தினர்கள்", caption: "GRADUATION CEREMONY · MADURAI", captionTamil: "பட்டமளிப்பு விழா · மதுரை" },
-  { date: "SEP 2026", dateTamil: "செப்டம்பர் 2026", category: "MADURAI · TEMPLE VISIT", categoryTamil: "மதுரை · திருக்கோயில் சந்திப்பு", title: "At Madurai Meenakshi Amman Temple with Chief Minister Vijay", tamil: "மதுரை மீனாட்சி அம்மன் கோயிலில் முதலமைச்சர் விஜய் அண்ணனுடன் CTR. நிர்மல் குமார்", summary: "CTR Nirmal Kumar visited Arulmigu Meenakshi Sundaraswarar Temple in Madurai with Chief Minister Joseph Vijay.", summaryTamil: "மதுரை அருள்மிகு மீனாட்சி சுந்தரேசுவரர் திருக்கோயிலில் மாண்புமிகு முதலமைச்சர் ஜோசப் விஜய் அண்ணனுடன் CTR. நிர்மல் குமார் சந்தித்த தருணம்.", image: "/meenakshi-temple-meeting.png", portrait: true, alt: "CTR Nirmal Kumar with Chief Minister Joseph Vijay at Meenakshi Amman Temple, Madurai", altTamil: "மதுரை மீனாட்சி அம்மன் கோயிலில் முதலமைச்சர் ஜோசப் விஜய்யுடன் CTR. நிர்மல் குமார்", caption: "WITH THE CHIEF MINISTER · MADURAI", captionTamil: "முதலமைச்சருடன் · மதுரை" },
-  { date: "03 OCT 2026", dateTamil: "03 அக்டோபர் 2026", category: "LAWYERS CONFERENCE · ERODE", categoryTamil: "வழக்கறிஞர்கள் மாநாடு · ஈரோடு", title: "CTR Nirmal Kumar attends lawyers’ conference and general council meeting in Erode", tamil: "ஈரோட்டில் வழக்கறிஞர்கள் எழுச்சி மாநாடு மற்றும் பொதுக்குழுக் கூட்டத்தில் CTR. நிர்மல் குமார் பங்கேற்பு", summary: "On 3 October 2026, CTR Nirmal Kumar attended the Lawyers’ Uprising Conference and General Council Meeting organised by the Federation of Bar Associations of Tamil Nadu and Puducherry in Erode.", summaryTamil: "03.10.2026 அன்று ஈரோடு மாவட்டத்தில் தமிழ்நாடு மற்றும் புதுச்சேரி வழக்கறிஞர்கள் சங்கங்களின் கூட்டமைப்பு சார்பில் நடைபெற்ற வழக்கறிஞர்கள் எழுச்சி மாநாடு மற்றும் பொதுக்குழுக் கூட்டத்தில் CTR. நிர்மல் குமார் கலந்து கொண்டார்.", image: "/erode-lawyers-conference.png", alt: "CTR Nirmal Kumar at the lawyers’ conference in Erode", altTamil: "ஈரோட்டில் நடைபெற்ற வழக்கறிஞர்கள் எழுச்சி மாநாட்டில் CTR. நிர்மல் குமார்", caption: "LAWYERS’ CONFERENCE · ERODE", captionTamil: "வழக்கறிஞர்கள் மாநாடு · ஈரோடு" }
+  {
+    date: "03 OCT 2026",
+    dateTamil: "03 அக்டோபர் 2026",
+    category: "LAWYERS CONFERENCE · ERODE",
+    categoryTamil: "வழக்கறிஞர்கள் மாநாடு · ஈரோடு",
+    title: "CTR Nirmal Kumar attends lawyers’ conference and general council meeting in Erode",
+    tamil: "ஈரோட்டில் வழக்கறிஞர்கள் எழுச்சி மாநாடு மற்றும் பொதுக்குழுக் கூட்டத்தில் CTR. நிர்மல் குமார் பங்கேற்பு",
+    summary: "On 3 October 2026, CTR Nirmal Kumar attended the Lawyers’ Uprising Conference and General Council Meeting organised by the Federation of Bar Associations of Tamil Nadu and Puducherry in Erode.",
+    summaryTamil: "03.10.2026 அன்று ஈரோடு மாவட்டத்தில் தமிழ்நாடு மற்றும் புதுச்சேரி வழக்கறிஞர்கள் சங்கங்களின் கூட்டமைப்பு சார்பில் நடைபெற்ற வழக்கறிஞர்கள் எழுச்சி மாநாடு மற்றும் பொதுக்குழுக் கூட்டத்தில் CTR. நிர்மல் குமார் கலந்து கொண்டார்.",
+    image: "/erode-lawyers-conference.png",
+    alt: "CTR Nirmal Kumar at the lawyers’ conference in Erode",
+    altTamil: "ஈரோட்டில் நடைபெற்ற வழக்கறிஞர்கள் எழுச்சி மாநாட்டில் CTR. நிர்மல் குமார்",
+    caption: "LAWYERS’ CONFERENCE · ERODE",
+    captionTamil: "வழக்கறிஞர்கள் மாநாடு · ஈரோடு"
+  },
+  {
+    date: "26 SEP 2026",
+    dateTamil: "26 செப்டம்பர் 2026",
+    category: "LAW & EDUCATION",
+    categoryTamil: "சட்டம் மற்றும் கல்வி",
+    title: "CTR Nirmal Kumar awards degrees at Government Law College Madurai",
+    tamil: "மதுரை அரசு சட்டக் கல்லூரி 2ஆம் ஆண்டு பட்டமளிப்பு விழாவில் மாணவர்களுக்கு பட்டம் வழங்கிய CTR. நிர்மல் குமார்",
+    summary: "At the second graduation ceremony of Government Law College, Madurai, held at Tamukkam Ground Convention Hall, CTR Nirmal Kumar presented degrees to graduates. Justices A.D. Jagadish Chandra, C. Saravanan and B. Murugesan also attended.",
+    summaryTamil: "26.09.2026 அன்று மதுரை தமுக்கம் மைதானம் Convention Hall-ல் நடைபெற்ற அரசு சட்டக் கல்லூரியின் 2ஆம் ஆண்டு பட்டமளிப்பு விழாவில் கலந்து கொண்டு, பட்டம் பெற்ற மாணவ, மாணவியர்களுக்கு CTR. நிர்மல் குமார் பட்டங்களை வழங்கி வாழ்த்தினார். மாண்புமிகு நீதியரசர்கள் A.D. ஜெகதீஷ் சந்திரா, C. சரவணன், B. முருகேசன் உள்ளிட்ட சட்டத்துறை விருந்தினர்களும் பங்கேற்றனர்.",
+    image: "/law-college-graduation.png",
+    alt: "Graduates and guests at the Government Law College Madurai graduation ceremony",
+    altTamil: "மதுரை அரசு சட்டக் கல்லூரி பட்டமளிப்பு விழாவில் பங்கேற்ற மாணவர்கள் மற்றும் விருந்தினர்கள்",
+    caption: "GRADUATION CEREMONY · MADURAI",
+    captionTamil: "பட்டமளிப்பு விழா · மதுரை"
+  },
+  {
+    date: "SEP 2026",
+    dateTamil: "செப்டம்பர் 2026",
+    category: "MADURAI · TEMPLE VISIT",
+    categoryTamil: "மதுரை · திருக்கோயில் சந்திப்பு",
+    title: "At Madurai Meenakshi Amman Temple with Chief Minister Vijay",
+    tamil: "மதுரை மீனாட்சி அம்மன் கோயிலில் முதலமைச்சர் விஜய் அண்ணனுடன் CTR. நிர்மல் குமார்",
+    summary: "CTR Nirmal Kumar visited Arulmigu Meenakshi Sundaraswarar Temple in Madurai with Chief Minister Joseph Vijay.",
+    summaryTamil: "மதுரை அருள்மிகு மீனாட்சி சுந்தரேசுவரர் திருக்கோயிலில் மாண்புமிகு முதலமைச்சர் ஜோசப் விஜய் அண்ணனுடன் CTR. நிர்மல் குமார் சந்தித்த தருணம்.",
+    image: "/meenakshi-temple-meeting.png",
+    portrait: true,
+    alt: "CTR Nirmal Kumar with Chief Minister Joseph Vijay at Meenakshi Amman Temple, Madurai",
+    altTamil: "மதுரை மீனாட்சி அம்மன் கோயிலில் முதலமைச்சர் ஜோசப் விஜய்யுடன் CTR. நிர்மல் குமார்",
+    caption: "WITH THE CHIEF MINISTER · MADURAI",
+    captionTamil: "முதலமைச்சருடன் · மதுரை"
+  },
+  {
+    date: "03 JUL 2026",
+    dateTamil: "03 ஜூலை 2026",
+    category: "COMMUNITY & JUSTICE · MADURAI",
+    categoryTamil: "மக்கள் நீதி & சமூக நலம் · மதுரை",
+    title: "Madurai: 21-Year Temple Pathway Encroachment Cleared — Minister CTR Nirmal Kumar Fulfills Promise",
+    tamil: "மதுரை: 21 ஆண்டு கோயில் பாதை ஆக்கிரமிப்பு அகற்றம்.. அமைச்சர் நிர்மல் குமார் வாக்குறுதி நிறைவேற்றம் !",
+    summary: "Minister CTR Nirmal Kumar resolved a 21-year-old dispute by recovering and opening the temple pathway after clearing long-pending encroachments. Village residents accorded an emotional reception and honored the Minister for delivering on his commitment.",
+    summaryTamil: "21 வருட பிரச்னைக்கு தீர்வு கண்ட அமைச்சர் சிடிஆர் நிர்மல் குமார் — பிரச்னைக்குரிய பாதையை மீட்டு கொடுத்த மாண்புமிகு அமைச்சருக்கு கிராம மக்கள் உணர்ச்சி பொங்க உற்சாக வரவேற்பு அளித்து மரியாதை செலுத்தினர்.",
+    image: "/madurai-temple-pathway-clean.jpg",
+    videoUrl: "/madurai-temple-pathway.mp4",
+    alt: "CTR Nirmal Kumar with villagers celebrating the 21-year temple pathway resolution in Madurai",
+    altTamil: "மதுரையில் 21 ஆண்டு கோயில் பாதை பிரச்னைக்கு தீர்வு கண்டு மக்களுடன் இருக்கும் அமைச்சர் CTR. நிர்மல் குமார்",
+    caption: "TEMPLE PATHWAY RESTORATION · MADURAI",
+    captionTamil: "கோயில் பாதை மீட்பு · மதுரை"
+  }
 ];
 
 const officialVideos = [
+  {
+    id: "vid-tcoa-silver-jubilee",
+    title: "Chennai: TCOA 25th Silver Jubilee Conference — Minister CTR Nirmal Kumar’s Address & Greetings",
+    tamil: "சென்னை: தமிழக கேபிள் டிவி ஆபரேட்டர்கள் பொதுநலச் சங்க (TCOA) 25-ஆம் ஆண்டு வெள்ளி விழா மாநாடு",
+    category: "CONFERENCE · CHENNAI",
+    categoryTamil: "வெள்ளி விழா மாநாடு · சென்னை",
+    date: "02 DEC 2026",
+    dateTamil: "02 டிசம்பர் 2026",
+    duration: "02:11",
+    orientation: "portrait",
+    thumbnail: "/tcoa-silver-jubilee-2.jpg",
+    videoUrl: "/tcoa-silver-jubilee.mp4",
+    description: "Highlights from the 25th Silver Jubilee Conference of the Tamil Nadu Cable TV Operators Welfare Association (TCOA) at Nehru Indoor Stadium, Chennai, greeting Founder Thiru. Sakilan, State President Thiru. Suba Vellaichamy, General Secretary Thiru. Radhakrishnan, Treasurer Thiru. Vishnuvardhan, and operators across Tamil Nadu.",
+    descriptionTamil: "சென்னை நேரு உள்விளையாட்டு அரங்கில் நடைபெற்ற தமிழக கேபிள் டிவி ஆபரேட்டர்கள் பொதுநலச் சங்கத்தின் (TCOA) 25-ஆம் ஆண்டு வெள்ளி விழா மாநாட்டில் கலந்துகொண்டு, நிறுவனர் திரு. சகிலன், மாநிலத் தலைவர் திரு. சுபா வெள்ளைச்சாமி, பொதுச்செயலாளர் திரு. ராதாகிருஷ்ணன், பொருளாளர் திரு. விஷ்ணுவர்தன் மற்றும் தமிழகம் முழுவதும் இருந்து வந்த கேபிள் டிவி ஆபரேட்டர்களுக்குப் பாராட்டுகளையும் வாழ்த்துகளையும் தெரிவித்த நிகழ்வு."
+  },
   {
     id: "vid-megamalai",
     title: "Theni: Field Inspection & Resolving Long-Pending Issues in Varusanadu & Megamalai Hill Villages",
@@ -276,6 +356,9 @@ const officialVideos = [
 
 const getPhotoUrl = (img) => (img.startsWith("/") || img.startsWith("http") ? img : `${media}07/${img}`);
 const gallery = [
+  "/tcoa-silver-jubilee-1.jpg",
+  "/tcoa-silver-jubilee-2.jpg",
+  "/tcoa-silver-jubilee-3.jpg",
   "/varusanadu-megamalai-1.jpg",
   "/varusanadu-megamalai-2.jpg",
   "/varusanadu-megamalai-3.jpg",
@@ -1774,7 +1857,7 @@ export default function PoliticalPage() {
           >
             <div className={`news-image${item.portrait ? " news-image-portrait" : ""}`}>
               <img src={item.image} alt={tamil ? item.altTamil : item.alt} loading="lazy" decoding="async" />
-              <span className="news-number">0{index + 1}</span>
+              <span className="news-number">{index < 9 ? `0${index + 1}` : index + 1}</span>
               <div className="news-image-overlay-pill">
                 <span>{tamil ? "முழு செய்தி வாசிக்க" : "Read Article"} <ArrowUpRight size={13} /></span>
               </div>
