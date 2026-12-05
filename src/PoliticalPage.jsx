@@ -69,8 +69,54 @@ const PETITION_DEPARTMENTS = [
 
 const WAVE_BARS = [12, 18, 28, 14, 22, 32, 18, 24, 38, 20, 26, 16, 30, 22, 14, 28, 36, 18, 24, 30, 16, 22, 28, 14];
 
+const MONTH_INDEX = {
+  JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6,
+  JUL: 7, AUG: 8, SEP: 9, OCT: 10, NOV: 11, DEC: 12
+};
+
+const parseEventDateValue = (dateStr = "") => {
+  const parts = String(dateStr).trim().toUpperCase().split(/\s+/);
+  if (parts.length === 3) {
+    const day = parseInt(parts[0], 10) || 0;
+    const month = MONTH_INDEX[parts[1]] || 0;
+    const year = parseInt(parts[2], 10) || 0;
+    return year * 10000 + month * 100 + day;
+  }
+  if (parts.length === 2) {
+    const month = MONTH_INDEX[parts[0]] || 0;
+    const year = parseInt(parts[1], 10) || 0;
+    return year * 10000 + month * 100;
+  }
+  return 0;
+};
+
+const sortByNewestDate = (items) =>
+  [...items].sort((a, b) => parseEventDateValue(b.date) - parseEventDateValue(a.date));
+
 const media = "https://ctrnirmalkumar.com/wp-content/uploads/2026/";
-const stories = [
+const rawStories = [
+  {
+    id: "madurai-bni-mmd-2026",
+    date: "05 DEC 2026",
+    dateTamil: "05 டிசம்பர் 2026",
+    category: "BUSINESS & ENTERPRISE · MADURAI",
+    categoryTamil: "தொழில் & வணிகம் · மதுரை",
+    title: "Madurai: Minister CTR Nirmal Kumar Interacts with Entrepreneurs at MMD 2026 – BNI Business Conclave",
+    tamil: "மதுரை: MMD 2026 – BNI வணிகக் கூட்டத்தில் தொழில்முனைவோர்களுடன் அமைச்சர் CTR. நிர்மல் குமார் கலந்துரையாடல்",
+    summary: "On 05.12.2026, Hon’ble Minister for Energy & Law Thiru. CTR Nirmal Kumar attended the MMD 2026 – BNI Business Meet held at The Residency Signature Hotel (5 L), Madurai, and interacted with entrepreneurs and business leaders. Madurai West MLA Thiru. S.R. Thangapandi and Madurai South MLA Thiru. M.M. Gobisan were present.",
+    summaryTamil: "05.12.2026 அன்று மதுரை மாவட்டம் 5 L, The Residency Signature ஹோட்டலில் நடைபெற்ற MMD 2026 – BNI வணிகக் கூட்டத்தில் கலந்துகொண்டு, தொழில்முனைவோர்கள் மற்றும் வணிகத் துறையினருடன் மாண்புமிகு எரிசக்தி மற்றும் சட்டத்துறை அமைச்சர் திரு. CTR நிர்மல் குமார் அவர்கள் கலந்துரையாடினார். இந்நிகழ்வில் மதுரை மேற்கு சட்டமன்ற உறுப்பினர் திரு. எஸ்.ஆர். தங்கப்பாண்டி மற்றும் மதுரை தெற்கு சட்டமன்ற உறுப்பினர் திரு. எம்.எம். கோபிசன் ஆகியோர் உடனிருந்தனர்.",
+    image: "/madurai-bni-mmd-2.jpg",
+    photos: [
+      "/madurai-bni-mmd-2.jpg",
+      "/madurai-bni-mmd-1.jpg",
+      "/madurai-bni-mmd-3.jpg"
+    ],
+    videoUrl: "/madurai-bni-mmd-2026.mp4",
+    alt: "Minister CTR Nirmal Kumar addressing entrepreneurs at MMD 2026 BNI Business Meet in Madurai",
+    altTamil: "மதுரை MMD 2026 – BNI வணிகக் கூட்டத்தில் உரையாற்றும் அமைச்சர் CTR நிர்மல் குமார்",
+    caption: "MMD 2026 · BNI MADURAI",
+    captionTamil: "MMD 2026 · BNI மதுரை"
+  },
   {
     id: "tcoa-silver-jubilee-chennai",
     date: "02 DEC 2026",
@@ -92,6 +138,27 @@ const stories = [
     altTamil: "சென்னை நேரு உள்விளையாட்டு அரங்கில் நடைபெற்ற TCOA 25-ஆம் ஆண்டு வெள்ளி விழா மாநாட்டில் உரையாற்றும் CTR. நிர்மல் குமார்",
     caption: "TCOA SILVER JUBILEE · CHENNAI",
     captionTamil: "TCOA வெள்ளி விழா மாநாடு · சென்னை"
+  },
+  {
+    id: "law-interns-appointment-2026-2027",
+    date: "01 DEC 2026",
+    dateTamil: "01 டிசம்பர் 2026",
+    category: "LAW & YOUTH · CHENNAI SECRETARIAT",
+    categoryTamil: "சட்டத் துறை & இளைஞர் நலன் · தலைமைச் செயலகம்",
+    title: "Secretariat, Chennai: Appointment Orders Issued to 28 Newly Selected Law Interns for 2026–2027 on Merit",
+    tamil: "தலைமைச் செயலகம்: 2026–2027 ஆண்டிற்காக தகுதியின் அடிப்படையில் தேர்ந்தெடுக்கப்பட்ட 28 சட்டத் துறைத் தன்னார்வப் பயிற்சியாளர்களுக்கு (Law Interns) நியமன ஆணைகள் வழங்கல் — CTR. நிர்மல் குமார்",
+    summary: "On 01.12.2026 at the Secretariat, Chennai, Minister for Energy Resources & Law Thiru. CTR Nirmal Kumar handed over training appointment orders to 28 newly selected Law Interns chosen purely on merit for the 2026–2027 term in the Law Department, encouraging them to build hands-on legal and legislative experience.",
+    summaryTamil: "01.12.2026 அன்று சென்னை தலைமைச் செயலகத்தில், சட்டத் துறையில் 2026–2027 ஆம் ஆண்டிற்கான தகுதியின் அடிப்படையில் புதிதாகத் தேர்ந்தெடுக்கப்பட்ட 28 சட்டத் துறைத் தன்னார்வப் பயிற்சியாளர்களுக்கு (Law Interns) பயிற்சிக்கான நியமன ஆணைகளை மாண்புமிகு எரிசக்தி மற்றும் சட்டத்துறை அமைச்சர் திரு. CTR நிர்மல் குமார் அவர்கள் வழங்கி வாழ்த்தினார்.",
+    image: "/law-interns-appointment-1.jpg",
+    photos: [
+      "/law-interns-appointment-1.jpg",
+      "/law-interns-appointment-2.jpg",
+      "/law-interns-appointment-3.jpg"
+    ],
+    alt: "Minister CTR Nirmal Kumar with the 28 newly appointed Law Interns for 2026–2027 at Chennai Secretariat",
+    altTamil: "சென்னை தலைமைச் செயலகத்தில் 2026–2027 ஆண்டிற்கான 28 சட்டத் துறைத் தன்னார்வப் பயிற்சியாளர்களுடன் அமைச்சர் CTR நிர்மல் குமார்",
+    caption: "LAW INTERNS APPOINTMENT · CHENNAI",
+    captionTamil: "சட்டத் துறைப் பயிற்சியாளர்கள் · சென்னை"
   },
   {
     id: "megamalai-field-inspection",
@@ -118,6 +185,29 @@ const stories = [
     altTamil: "தேனி வருசநாடு மற்றும் மேகமலை மலைக்கிராமங்களில் கள ஆய்வு மேற்கொள்ளும் அமைச்சர் CTR. நிர்மல் குமார்",
     caption: "VARUSANADU & MEGAMALAI · THENI",
     captionTamil: "வருசநாடு & மேகமலை கள ஆய்வு · தேனி"
+  },
+  {
+    id: "thoothukudi-thermal-power-station",
+    date: "17 NOV 2026",
+    dateTamil: "17 நவம்பர் 2026",
+    category: "ENERGY & POWER · THOOTHUKUDI",
+    categoryTamil: "எரிசக்தி & மின்வாரியம் · தூத்துக்குடி",
+    title: "Thoothukudi Thermal Power Station: Minister CTR Nirmal Kumar Inspects Unit 1 & 2 Restoration (210 MW Each), Launches Unit 1 Trial Run & Plants Sapling",
+    tamil: "தூத்துக்குடி அனல் மின் நிலையம்: அலகு-1 & 2 மறுசீரமைப்புப் பணிகள் ஆய்வு, அலகு-1 சோதனை ஓட்டம் தொடக்கம் & மரக்கன்று நடும் விழா — CTR. நிர்மல் குமார்",
+    summary: "On 17.11.2026, Hon’ble Minister for Energy & Law Thiru. CTR Nirmal Kumar inspected the ongoing restoration works at Units 1 and 2 (210 MW capacity each) damaged in an unexpected fire accident at the Thoothukudi Thermal Power Station, inaugurated the Unit 1 trial run, and planted a sapling in the plant premises. Additional Chief Secretary / TANGEDCO Chairman Thiru. Rajesh Lakhoni, IAS, TNPGCL Managing Director (FAC) Thiru. P. N. Sridhar, IAS, Srivaikuntam MLA Thiru. K. Saravanan, TNPGCL Director (Technical) Thiru. John Dalton, and Chief Engineer Thiru. Prabhakar were present.",
+    summaryTamil: "17.11.2026 அன்று தூத்துக்குடி அனல் மின் நிலையத்தில் எதிர்பாராத விதமாக ஏற்பட்ட தீ விபத்தினால் கடுமையாகப் பாதிக்கப்பட்ட தலா 210 மெகாவாட் மின் உற்பத்தித் திறன் கொண்ட அலகு - 1 மற்றும் அலகு - 2 ஆகியவற்றில் மேற்கொள்ளப்பட்டு வரும் மறுசீரமைப்புப் பணிகளை மாண்புமிகு எரிசக்தி மற்றும் சட்டத்துறை அமைச்சர் திரு. CTR நிர்மல் குமார் அவர்கள் நேரில் பார்வையிட்டு, அலகு - 1-ன் சோதனை ஓட்டத்தைத் தொடங்கி வைத்து, அனல் மின் நிலைய வளாகத்தில் மரக்கன்றையும் நட்டார். இந்நிகழ்வில் கூடுதல் தலைமைச் செயலாளர் / மின்வாரியத் தலைவர் திரு. ராஜேஷ் லக்கானி, இ.ஆ.ப., மின் உற்பத்திக் கழக மேலாண்மை இயக்குநர் (முழுக் கூடுதல் பொறுப்பு) திரு. பி. என். ஸ்ரீதர், இ.ஆ.ப., ஸ்ரீவைகுண்டம் சட்டமன்ற உறுப்பினர் திரு. கு. சரவணன், தமிழ்நாடு மின் உற்பத்திக் கழக இயக்குநர் (தொழில்நுட்பம்) திரு. ஜான் டால்டன் மற்றும் அனல் மின் நிலையத் தலைமைப் பொறியாளர் திரு. பிரபாகர் ஆகியோர் உடனிருந்தனர்.",
+    image: "/thoothukudi-thermal-1.jpg",
+    photos: [
+      "/thoothukudi-thermal-1.jpg",
+      "/thoothukudi-thermal-2.jpg",
+      "/thoothukudi-thermal-3.jpg",
+      "/thoothukudi-thermal-4.jpg"
+    ],
+    videoUrl: "/thoothukudi-thermal-plant.mp4",
+    alt: "Minister CTR Nirmal Kumar inspecting Units 1 and 2 restoration at Thoothukudi Thermal Power Station with senior officials",
+    altTamil: "தூத்துக்குடி அனல் மின் நிலையத்தில் அலகு-1 & 2 மறுசீரமைப்புப் பணிகளை ஆய்வு செய்யும் அமைச்சர் CTR நிர்மல் குமார்",
+    caption: "THERMAL POWER STATION · THOOTHUKUDI",
+    captionTamil: "அனல் மின் நிலையம் · தூத்துக்குடி"
   },
   {
     date: "31 OCT 2026",
@@ -289,7 +379,24 @@ const stories = [
   }
 ];
 
-const officialVideos = [
+const stories = sortByNewestDate(rawStories);
+
+const rawOfficialVideos = [
+  {
+    id: "vid-madurai-bni-mmd-2026",
+    title: "Madurai: Minister CTR Nirmal Kumar Interacts with Entrepreneurs at MMD 2026 – BNI Business Conclave",
+    tamil: "மதுரை: MMD 2026 – BNI வணிகக் கூட்டத்தில் தொழில்முனைவோர்களுடன் அமைச்சர் CTR. நிர்மல் குமார் கலந்துரையாடல்",
+    category: "BUSINESS & ENTERPRISE · MADURAI",
+    categoryTamil: "தொழில் & வணிகம் · மதுரை",
+    date: "05 DEC 2026",
+    dateTamil: "05 டிசம்பர் 2026",
+    duration: "03:34",
+    orientation: "portrait",
+    thumbnail: "/madurai-bni-mmd-2.jpg",
+    videoUrl: "/madurai-bni-mmd-2026.mp4",
+    description: "On 05.12.2026, Hon’ble Minister for Energy & Law Thiru. CTR Nirmal Kumar attended the MMD 2026 – BNI Business Meet held at The Residency Signature Hotel (5 L), Madurai, and interacted with entrepreneurs and business leaders alongside Madurai West MLA Thiru. S.R. Thangapandi and Madurai South MLA Thiru. M.M. Gobisan.",
+    descriptionTamil: "05.12.2026 அன்று மதுரை மாவட்டம் 5 L, The Residency Signature ஹோட்டலில் நடைபெற்ற MMD 2026 – BNI வணிகக் கூட்டத்தில் கலந்துகொண்டு, தொழில்முனைவோர்கள் மற்றும் வணிகத் துறையினருடன் மாண்புமிகு எரிசக்தி மற்றும் சட்டத்துறை அமைச்சர் திரு. CTR நிர்மல் குமார் அவர்கள் கலந்துரையாடிய தருணம். இந்நிகழ்வில் மதுரை மேற்கு சட்டமன்ற உறுப்பினர் திரு. எஸ்.ஆர். தங்கப்பாண்டி மற்றும் மதுரை தெற்கு சட்டமன்ற உறுப்பினர் திரு. எம்.எம். கோபிசன் ஆகியோர் உடனிருந்தனர்."
+  },
   {
     id: "vid-tcoa-silver-jubilee",
     title: "Chennai: TCOA 25th Silver Jubilee Conference — Minister CTR Nirmal Kumar’s Address & Greetings",
@@ -304,6 +411,21 @@ const officialVideos = [
     videoUrl: "/tcoa-silver-jubilee.mp4",
     description: "Highlights from the 25th Silver Jubilee Conference of the Tamil Nadu Cable TV Operators Welfare Association (TCOA) at Nehru Indoor Stadium, Chennai, greeting Founder Thiru. Sakilan, State President Thiru. Suba Vellaichamy, General Secretary Thiru. Radhakrishnan, Treasurer Thiru. Vishnuvardhan, and operators across Tamil Nadu.",
     descriptionTamil: "சென்னை நேரு உள்விளையாட்டு அரங்கில் நடைபெற்ற தமிழக கேபிள் டிவி ஆபரேட்டர்கள் பொதுநலச் சங்கத்தின் (TCOA) 25-ஆம் ஆண்டு வெள்ளி விழா மாநாட்டில் கலந்துகொண்டு, நிறுவனர் திரு. சகிலன், மாநிலத் தலைவர் திரு. சுபா வெள்ளைச்சாமி, பொதுச்செயலாளர் திரு. ராதாகிருஷ்ணன், பொருளாளர் திரு. விஷ்ணுவர்தன் மற்றும் தமிழகம் முழுவதும் இருந்து வந்த கேபிள் டிவி ஆபரேட்டர்களுக்குப் பாராட்டுகளையும் வாழ்த்துகளையும் தெரிவித்த நிகழ்வு."
+  },
+  {
+    id: "vid-law-interns-valedictory",
+    title: "Chennai Secretariat: Certificates Presented to 28 Law Interns (2025–2026) at Valedictory Ceremony",
+    tamil: "சென்னை தலைமைச் செயலகம்: 28 சட்டத் தன்னார்வப் பயிற்சியாளர்களுக்கு (Law Interns) சான்றிதழ்கள் வழங்கும் நிறைவு விழா",
+    category: "LAW & GOVERNANCE · CHENNAI",
+    categoryTamil: "சட்டத் துறை & தலைமைச் செயலகம் · சென்னை",
+    date: "30 NOV 2026",
+    dateTamil: "30 நவம்பர் 2026",
+    duration: "01:02",
+    orientation: "portrait",
+    thumbnail: "",
+    videoUrl: "/law-interns-valedictory.mp4",
+    description: "At the valedictory ceremony for the 2025–2026 Law Interns held at the Chennai Secretariat (30.11.2026), Minister CTR Nirmal Kumar presented certificates and extended warm wishes to 28 law interns in the presence of Madurai West MLA Thiru. S.R. Thangapandi, Law Secretary Tmt. P. Sumathi, and senior Law Department officials.",
+    descriptionTamil: "30.11.2026 அன்று சென்னை தலைமைச் செயலகத்தில் நடைபெற்ற 2025-2026 ஆம் ஆண்டிற்கான சட்டத் தன்னார்வப் பயிற்சியாளர்களின் (Law Interns) பயிற்சி நிறைவு விழாவில் கலந்துகொண்டு, 28 தன்னார்வப் பயிற்சியாளர்களுக்குச் சான்றிதழ்களை வழங்கி வாழ்த்திய தருணம். இந்நிகழ்வில் மதுரை மேற்கு சட்டமன்ற உறுப்பினர் திரு. எஸ்.ஆர். தங்கப்பாண்டி, சட்டத் துறைச் செயலாளர் திருமதி. ப. சுமதி மற்றும் சட்டத் துறை உயர் அலுவலர்கள் உடனிருந்தனர்."
   },
   {
     id: "vid-megamalai",
@@ -323,19 +445,19 @@ const officialVideos = [
     descriptionTamil: "தேனி மாவட்டம், வருசநாடு மற்றும் மேகமலை சுற்றுவட்டார மலைக்கிராமங்களில் நீண்டகாலமாக நிலவி வரும் பிரச்சினைகளுக்குத் தீர்வு காணும் வகையில், மாண்புமிகு முதலமைச்சர் அவர்களின் அறிவுறுத்தலின்படி, மாண்புமிகு அமைச்சர் திரு. சி.டி.ஆர். நிர்மல்குமார் அவர்கள் நேரில் கள ஆய்வு மேற்கொண்டு பொதுமக்களின் கோரிக்கைகளைக் கேட்டறிந்தார்."
   },
   {
-    id: "vid-1",
-    title: "Press Conference: Resolving 21-Year Madurai Temple Pathway Dispute & Constituency Action Plan",
-    tamil: "செய்தியாளர் சந்திப்பு: மதுரை 21 ஆண்டு கோயில் பாதை தீர்வு & வளர்ச்சித் திட்டங்கள்",
-    category: "PRESS CONFERENCE · MADURAI",
-    categoryTamil: "பத்திரிகையாளர் சந்திப்பு · மதுரை",
-    date: "03 JUL 2026",
-    dateTamil: "03 ஜூலை 2026",
-    duration: "00:59",
+    id: "vid-thoothukudi-thermal",
+    title: "Thoothukudi Thermal Power Station: Unit 1 & 2 Restoration Inspection & Unit 1 Trial Run Launch",
+    tamil: "தூத்துக்குடி அனல் மின் நிலையம்: அலகு-1 & 2 மறுசீரமைப்பு ஆய்வு & சோதனை ஓட்டம் தொடக்கம்",
+    category: "ENERGY & POWER · THOOTHUKUDI",
+    categoryTamil: "எரிசக்தி & மின்வாரியம் · தூத்துக்குடி",
+    date: "17 NOV 2026",
+    dateTamil: "17 நவம்பர் 2026",
+    duration: "01:08",
     orientation: "portrait",
-    thumbnail: "/madurai-temple-pathway-clean.jpg",
-    videoUrl: "/madurai-temple-pathway.mp4",
-    description: "Official press conference by CTR Nirmal Kumar explaining the resolution of the 21-year pending temple pathway encroachment in Madurai, hearing village grievances, and outlining ongoing constituency development work.",
-    descriptionTamil: "மதுரையில் 21 ஆண்டு கால கோயில் பாதை ஆக்கிரமிப்பை அகற்றி பொதுமக்களுக்கு மீட்டு வழங்கிய தருணம் மற்றும் திருப்பரங்குன்றம் தொகுதி வளர்ச்சிப் பணிகள் குறித்து அமைச்சர் CTR. நிர்மல் குமார் அவர்களின் விளக்கம்."
+    thumbnail: "/thoothukudi-thermal-1.jpg",
+    videoUrl: "/thoothukudi-thermal-plant.mp4",
+    description: "Inspection of restoration works at fire-affected 210 MW Units 1 & 2 at Thoothukudi Thermal Power Station, launching Unit 1 trial run and planting a sapling alongside TANGEDCO Chairman Rajesh Lakhoni IAS, TNPGCL MD P.N. Sridhar IAS, MLA K. Saravanan, Director (Technical) John Dalton, and Chief Engineer Prabhakar.",
+    descriptionTamil: "தூத்துக்குடி அனல் மின் நிலையத்தில் தீ விபத்தால் பாதிக்கப்பட்ட தலா 210 மெகாவாட் திறன் கொண்ட அலகு-1 மற்றும் 2 மறுசீரமைப்புப் பணிகளை ஆய்வு செய்து, அலகு-1 சோதனை ஓட்டத்தைத் தொடங்கி வைத்து, வளாகத்தில் மரக்கன்று நட்ட நிகழ்வு."
   },
   {
     id: "vid-2",
@@ -351,20 +473,47 @@ const officialVideos = [
     videoUrl: "/chekkanurani-bus-terminus.mp4",
     description: "Inauguration speech dedicating the ₹8.50 crore modern transit bus terminus at Chekkanurani to public service, inspecting commuter passenger facilities and safety infrastructure.",
     descriptionTamil: "செக்கானூரணியில் ₹8.50 கோடி மதிப்பீட்டில் கட்டப்பட்ட அதிநவீன புதிய பேருந்து நிலையத்தை மக்கள் பயன்பாட்டிற்கு அர்ப்பணித்து ஆற்றிய சிறப்புரை மற்றும் வசதிகள் ஆய்வு."
+  },
+  {
+    id: "vid-1",
+    title: "Press Conference: Resolving 21-Year Madurai Temple Pathway Dispute & Constituency Action Plan",
+    tamil: "செய்தியாளர் சந்திப்பு: மதுரை 21 ஆண்டு கோயில் பாதை தீர்வு & வளர்ச்சித் திட்டங்கள்",
+    category: "PRESS CONFERENCE · MADURAI",
+    categoryTamil: "பத்திரிகையாளர் சந்திப்பு · மதுரை",
+    date: "03 JUL 2026",
+    dateTamil: "03 ஜூலை 2026",
+    duration: "00:59",
+    orientation: "portrait",
+    thumbnail: "/madurai-temple-pathway-clean.jpg",
+    videoUrl: "/madurai-temple-pathway.mp4",
+    description: "Official press conference by CTR Nirmal Kumar explaining the resolution of the 21-year pending temple pathway encroachment in Madurai, hearing village grievances, and outlining ongoing constituency development work.",
+    descriptionTamil: "மதுரையில் 21 ஆண்டு கால கோயில் பாதை ஆக்கிரமிப்பை அகற்றி பொதுமக்களுக்கு மீட்டு வழங்கிய தருணம் மற்றும் திருப்பரங்குன்றம் தொகுதி வளர்ச்சிப் பணிகள் குறித்து அமைச்சர் CTR. நிர்மல் குமார் அவர்களின் விளக்கம்."
   }
 ];
 
+const officialVideos = sortByNewestDate(rawOfficialVideos);
+
 const getPhotoUrl = (img) => (img.startsWith("/") || img.startsWith("http") ? img : `${media}07/${img}`);
 const gallery = [
+  "/madurai-bni-mmd-1.jpg",
+  "/madurai-bni-mmd-2.jpg",
+  "/madurai-bni-mmd-3.jpg",
   "/tcoa-silver-jubilee-1.jpg",
   "/tcoa-silver-jubilee-2.jpg",
   "/tcoa-silver-jubilee-3.jpg",
+  "/law-interns-appointment-1.jpg",
+  "/law-interns-appointment-2.jpg",
+  "/law-interns-appointment-3.jpg",
   "/varusanadu-megamalai-1.jpg",
   "/varusanadu-megamalai-2.jpg",
   "/varusanadu-megamalai-3.jpg",
   "/varusanadu-megamalai-4.jpg",
   "/varusanadu-megamalai-5.jpg",
   "/varusanadu-megamalai-6.jpg",
+  "/thoothukudi-thermal-1.jpg",
+  "/thoothukudi-thermal-2.jpg",
+  "/thoothukudi-thermal-3.jpg",
+  "/thoothukudi-thermal-4.jpg",
   "/madurai-temple-pathway-clean.jpg",
   "/madurai-village-affection-baby.jpg",
   "/commercial-taxes-training-institute.png",
@@ -1902,7 +2051,17 @@ export default function PoliticalPage() {
             aria-label={tamil ? `${vid.tamil} - காணொளியை இயக்க கிளிக் செய்க` : `${vid.title} - Click to play video`}
           >
             <div className="video-card-thumb-wrap">
-              <img src={vid.thumbnail} alt={tamil ? vid.tamil : vid.title} loading="lazy" decoding="async" />
+              {vid.thumbnail ? (
+                <img src={vid.thumbnail} alt={tamil ? vid.tamil : vid.title} loading="lazy" decoding="async" />
+              ) : (
+                <video
+                  src={`${vid.videoUrl}#t=0.5`}
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-hidden="true"
+                />
+              )}
               <div className="video-card-overlay">
                 <div className="video-card-play-btn" aria-label={copy.playVideo}>
                   <Play size={26} fill="currentColor" strokeWidth={0} />
@@ -1980,6 +2139,36 @@ export default function PoliticalPage() {
               </a>
             </div>
           ))}
+        </div>
+
+        {/* MLA Office Direct Contact & Public Notice */}
+        <div className="connect-office-card">
+          <div className="connect-office-header">
+            <span className="connect-office-kicker">
+              {tamil ? "அலுவலகம் · தொடர்புக்கு" : "OFFICE CONTACT"}
+            </span>
+            <div className="connect-office-links">
+              <a href="tel:8015664603" className="connect-office-pill">
+                <Phone size={15} />
+                <span>Ph: 80156 64603</span>
+              </a>
+              <a href="mailto:tpkmlactr@gmail.com" className="connect-office-pill">
+                <Mail size={15} />
+                <span>Mail: tpkmlactr@gmail.com</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="connect-public-notice" role="note">
+            <strong>
+              {tamil ? "📢 பொது மக்கள் கவனத்திற்கு:" : "📢 Attention Public:"}
+            </strong>
+            <span>
+              {tamil
+                ? " தாங்கள் அளிக்கும் மனுவில் தங்களின் பெயர், தொலைபேசி எண் மற்றும் முகவரியை குறிப்பிடவும்."
+                : " Please mention your Name, Phone Number, and Address in the petition you submit."}
+            </span>
+          </div>
         </div>
       </div>
     </section>
