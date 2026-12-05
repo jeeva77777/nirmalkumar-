@@ -7,11 +7,21 @@ import { fileURLToPath } from "url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+const PUBLIC_MIME_TYPES = {
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png",
+  ".webp": "image/webp",
+  ".gif": "image/gif",
+  ".svg": "image/svg+xml"
+};
+
 const mp4StreamingPlugin = {
   name: "serve-public-mp4",
   configureServer(server) {
     server.middlewares.use((req, res, next) => {
       const urlPath = req.url ? req.url.split("?")[0] : "";
+      const ext = path.extname(urlPath).toLowerCase();
       if (urlPath.endsWith(".mp4")) {
         const filePath = path.resolve(__dirname, "../public", urlPath.replace(/^\//, ""));
         if (fs.existsSync(filePath)) {
@@ -41,6 +51,19 @@ const mp4StreamingPlugin = {
             return;
           }
         }
+      } else if (PUBLIC_MIME_TYPES[ext]) {
+        const publicRoot = path.resolve(__dirname, "../public");
+        const filePath = path.resolve(publicRoot, urlPath.replace(/^\/+/, ""));
+        if (filePath.startsWith(publicRoot + path.sep) && fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+          const stat = fs.statSync(filePath);
+          res.writeHead(200, {
+            "Content-Length": stat.size,
+            "Content-Type": PUBLIC_MIME_TYPES[ext],
+            "Cache-Control": "no-cache"
+          });
+          fs.createReadStream(filePath).pipe(res);
+          return;
+        }
       }
       next();
     });
@@ -57,7 +80,7 @@ export default defineConfig({
     strictPort: true,
     host: "0.0.0.0",
     watch: {
-      ignored: ["**/*.mp4"]
+      ignored: ["**/*.mp4", "**/public/**"]
     },
     proxy: {
       "/api": {
